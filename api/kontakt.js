@@ -1,6 +1,7 @@
 import { Resend } from 'resend';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
+const esc = v => typeof v === 'string' ? v.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) : v;
 const isEmail = v => typeof v === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
 
 export default async function handler(req, res) {
@@ -9,7 +10,7 @@ export default async function handler(req, res) {
   const {
     jmeno, email, telefon, paket, promokod, sluzba,
     maSeoWeb, seoUrl, seoObor, seoZakaznik, seoCil, seoPaket
-  } = req.body;
+  } = Object.fromEntries(Object.entries(req.body || {}).map(([k, v]) => [k, esc(v)]));
 
   const paketLabels = {
     basic: 'A · Basic',

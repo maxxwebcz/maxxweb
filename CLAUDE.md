@@ -34,3 +34,4 @@ Proměnné ve Vercelu (hodnoty nikdy nevypisuj): `RESEND_API_KEY`, `ODESILANI_HE
 - Nevymýšlej čísla, recenze ani reference, které nejsou ověřené.
 - Reklamní maily jen lidem, kteří dostali „Ukázku naší práce“ po telefonické domluvě; vždy s možností odhlášení.
 - Firmy.cz: popis bez cen a bez opakování kontaktů; screenshot webu nesmí být úvodní fotka.
+- Formulář na index.html má dvě služby (web / SEO) a tři jazyky (cs/en/pl). Každý text formuláře (souhlas, tlačítko, poznámka, popis sekce, hlášky) musí sedět pro obě služby a mít překlad ve všech třech jazycích (klíče `*_seo` přepíná `switchService`). Při změně sbíraných údajů uprav i `zasady-ochrany-osobnich-udaju.html` (2.1, tabulka účelů, zpracovatelé). Před nasazením otestuj v náhledu obě služby × všechny jazyky.
