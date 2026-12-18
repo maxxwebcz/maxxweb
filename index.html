@@ -1963,6 +1963,7 @@ footer {
       form_package_label: 'Zájem o balíček', pkg_basic: 'Basic', pkg_business: 'Business', pkg_premium: 'Premium', pkg_unknown: 'Ještě nevím',
       promo_badge: 'od poradce', promo_hint: 'Váš poradce vám dal kód? Zadejte ho sem, ať víme, od koho přicházíte.',
       consent_text: 'Odesláním formuláře souhlasím se zpracováním svých osobních údajů (jméno, e-mail, telefon) společností ELEOS s.r.o. (maxxweb), IČO 01950398, výhradně za účelem zpracování mé poptávky a kontaktování s nabídkou tvorby webové stránky. Souhlas mohu kdykoli odvolat na office@maxxweb.cz. Podrobnosti viz <a href="/zasady-ochrany-osobnich-udaju.html" target="_blank">Zásady ochrany osobních údajů</a>.',
+      consent_text_seo: 'Odesláním formuláře souhlasím se zpracováním svých osobních údajů (jméno, e-mail, telefon) společností ELEOS s.r.o. (maxxweb), IČO 01950398, výhradně za účelem zpracování mé poptávky a kontaktování s nabídkou SEO služeb. Souhlas mohu kdykoli odvolat na office@maxxweb.cz. Podrobnosti viz <a href="/zasady-ochrany-osobnich-udaju.html" target="_blank">Zásady ochrany osobních údajů</a>.',
       consent_link: 'Zásady ochrany osobních údajů', consent_error: 'Pro odeslání je nutné souhlasit se zpracováním osobních údajů.',
       form_submit: 'Odeslat a vyplnit dotazník →', form_note: 'Po odeslání budete přesměrováni na krátký dotazník.',
       footer_tagline: 'Weby s rychlým doručením pro malé firmy a živnostníky.',
@@ -2022,6 +2023,7 @@ footer {
       form_package_label: 'Package interest', pkg_basic: 'Starter', pkg_business: 'Business', pkg_premium: 'Premium', pkg_unknown: 'Not sure yet',
       promo_badge: 'from advisor', promo_hint: 'Did your advisor give you a code? Enter it here so we know who referred you.',
       consent_text: 'By submitting this form, I consent to the processing of my personal data (name, email, phone) by ELEOS s.r.o. (maxxweb), company no. 01950398, solely for the purpose of processing my enquiry and contacting me with an offer for website creation. I may withdraw my consent at any time by emailing office@maxxweb.cz. For details see <a href="/zasady-ochrany-osobnich-udaju.html" target="_blank">Privacy Policy</a>.',
+      consent_text_seo: 'By submitting this form, I consent to the processing of my personal data (name, email, phone) by ELEOS s.r.o. (maxxweb), company no. 01950398, solely for the purpose of processing my enquiry and contacting me with an offer for SEO services. I may withdraw my consent at any time by emailing office@maxxweb.cz. For details see <a href="/zasady-ochrany-osobnich-udaju.html" target="_blank">Privacy Policy</a>.',
       consent_link: 'Privacy Policy', consent_error: 'You must agree to the data processing to submit the form.',
       form_submit: 'Submit and fill in questionnaire →', form_note: 'After submitting you will be redirected to a short questionnaire.',
       footer_tagline: 'Fast website delivery for small businesses and freelancers.',
@@ -2081,6 +2083,7 @@ footer {
       form_package_label: 'Zainteresowany pakietem', pkg_basic: 'Podstawowy', pkg_business: 'Rozszerzony', pkg_premium: 'Premium', pkg_unknown: 'Jeszcze nie wiem',
       promo_badge: 'od doradcy', promo_hint: 'Twój doradca dał Ci kod? Wpisz go tutaj, abyśmy wiedzieli, kto Cię polecił.',
       consent_text: 'Przesyłając formularz, wyrażam zgodę na przetwarzanie moich danych osobowych (imię, e-mail, telefon) przez ELEOS s.r.o. (maxxweb), NIP: 01950398, wyłącznie w celu rozpatrzenia mojego zapytania i kontaktu z ofertą stworzenia strony internetowej. Zgodę można wycofać w dowolnym momencie pisząc na office@maxxweb.cz. Szczegóły w <a href="/zasady-ochrany-osobnich-udaju.html" target="_blank">Polityce prywatności</a>.',
+      consent_text_seo: 'Przesyłając formularz, wyrażam zgodę na przetwarzanie moich danych osobowych (imię, e-mail, telefon) przez ELEOS s.r.o. (maxxweb), NIP: 01950398, wyłącznie w celu rozpatrzenia mojego zapytania i kontaktu z ofertą usług SEO. Zgodę można wycofać w dowolnym momencie pisząc na office@maxxweb.cz. Szczegóły w <a href="/zasady-ochrany-osobnich-udaju.html" target="_blank">Polityce prywatności</a>.',
       consent_link: 'Polityce prywatności', consent_error: 'Aby wysłać formularz, musisz wyrazić zgodę na przetwarzanie danych.',
       form_submit: 'Wyślij i wypełnij ankietę →', form_note: 'Po wysłaniu zostaniesz przekierowany do krótkiej ankiety.',
       footer_tagline: 'Szybkie strony internetowe dla małych firm i freelancerów.',
@@ -2312,6 +2315,9 @@ footer {
     btnSeo.style.background = isWeb ? 'transparent' : 'var(--red)';
     btnSeo.style.color = isWeb ? 'rgba(255,255,255,0.5)' : '#fff';
     document.getElementById('formSubmitBtn').textContent = isWeb ? 'Odeslat a vyplnit dotazník →' : 'Odeslat poptávku →';
+    const consentEl = document.querySelector('#gdpr-consent + .consent-text');
+    consentEl.setAttribute('data-i18n', isWeb ? 'consent_text' : 'consent_text_seo');
+    consentEl.innerHTML = translations[currentLang][consentEl.getAttribute('data-i18n')];
     document.getElementById('formNote').textContent = isWeb ? 'Po odeslání budete přesměrováni na krátký dotazník.' : 'Ozveme se vám do 24 hodin s nabídkou na míru.';
   }
 
