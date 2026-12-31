@@ -9,7 +9,8 @@ export default async function handler(req, res) {
 
   const {
     jmeno, email, telefon, paket, promokod, sluzba,
-    maSeoWeb, seoUrl, seoObor, seoZakaznik, seoCil, seoPaket
+    maSeoWeb, seoUrl, seoObor, seoZakaznik, seoCil, seoPaket,
+    appVelikost, appFunkce, appPopis
   } = Object.fromEntries(Object.entries(req.body || {}).map(([k, v]) => [k, esc(v)]));
 
   const paketLabels = {
@@ -29,7 +30,18 @@ export default async function handler(req, res) {
     pozice: 'Lepší pozice na Google',
   };
 
+  const funkceLabels = {
+    dochazka: 'Docházka', vykonnost: 'Výkonnost', vydelky: 'Výdělky',
+    smeny: 'Směny', zakazky: 'Zakázky', sklad: 'Sklad',
+  };
+
   const jeSeo = sluzba === 'seo';
+  const jeApp = sluzba === 'app';
+  const typ = jeApp
+    ? { predmet: 'Poptávka systému', stitek: 'SYSTÉM', barva: '#1d4ed8', nadpis: 'Nová poptávka interního systému' }
+    : jeSeo
+      ? { predmet: 'SEO poptávka', stitek: 'SEO', barva: '#1a6e3a', nadpis: 'Nová SEO poptávka' }
+      : { predmet: 'Nová poptávka', stitek: 'WEB', barva: '#E83A3A', nadpis: 'Nová poptávka z webu' };
 
   const webRadky = `
     <tr><td style="padding:10px 0;border-bottom:1px solid #eee;color:#555;width:160px">Balíček</td><td style="padding:10px 0;border-bottom:1px solid #eee;font-weight:600">${paketLabels[paket] || '—'}</td></tr>
@@ -45,8 +57,16 @@ export default async function handler(req, res) {
     <tr><td style="padding:10px 0;color:#555">Cíl</td><td style="padding:10px 0;font-weight:600">${cilLabels[seoCil] || '—'}</td></tr>
   `;
 
-  const poznamka = jeSeo
-    ? `<div style="margin-top:28px;padding:16px;background:#FFF5F5;border-radius:8px;font-size:14px;color:#555">SEO poptávka — klient čeká na kontakt do 24 hodin.</div>`
+  const bunka = 'padding:10px 0;border-bottom:1px solid #eee';
+  const appRadky = [
+    ['Zaměstnanců', appVelikost],
+    ['Co má umět', String(appFunkce || '').split(',').map(f => funkceLabels[f]).filter(Boolean).join(', ')],
+    ['Popis', appPopis],
+    ['Promo kód', promokod],
+  ].map(([k, v]) => `<tr><td style="${bunka};color:#555;width:160px;vertical-align:top">${k}</td><td style="${bunka};font-weight:600">${v || '—'}</td></tr>`).join('');
+
+  const poznamka = jeSeo || jeApp
+    ? `<div style="margin-top:28px;padding:16px;background:#FFF5F5;border-radius:8px;font-size:14px;color:#555">${typ.predmet} — klient čeká na kontakt do 24 hodin.</div>`
     : `<div style="margin-top:28px;padding:16px;background:#FFF5F5;border-radius:8px;font-size:14px;color:#555">Klient byl přesměrován na dotazník — výsledky přijdou v dalším e-mailu.</div>`;
 
   try {
@@ -56,20 +76,20 @@ export default async function handler(req, res) {
       from: 'maxxweb web <onboarding@resend.dev>',
       to: ['maxxweb@outlook.cz'],
       ...(isEmail(email) ? { reply_to: email.trim() } : {}),
-      subject: `📩 ${jeSeo ? 'SEO poptávka' : 'Nová poptávka'} – ${jmeno}${promokod ? ` [${promokod}]` : ''}`,
+      subject: `📩 ${typ.predmet} – ${req.body.jmeno}${promokod ? ` [${req.body.promokod}]` : ''}`,
       html: `
         <div style="font-family:sans-serif;max-width:600px;margin:0 auto;color:#1A1A1A">
           <div style="background:#1A1A1A;padding:24px 32px;border-radius:12px 12px 0 0">
             <span style="font-size:22px;font-weight:800;color:white">maxx<span style="color:#E83A3A">web</span></span>
-            <span style="margin-left:12px;font-size:12px;font-weight:600;background:${jeSeo ? '#1a6e3a' : '#E83A3A'};color:white;padding:3px 10px;border-radius:100px;vertical-align:middle">${jeSeo ? 'SEO' : 'WEB'}</span>
+            <span style="margin-left:12px;font-size:12px;font-weight:600;background:${typ.barva};color:white;padding:3px 10px;border-radius:100px;vertical-align:middle">${typ.stitek}</span>
           </div>
           <div style="background:#f9f9f9;padding:32px;border-radius:0 0 12px 12px;border:1px solid #eee">
-            <h2 style="margin:0 0 24px;font-size:20px">${jeSeo ? 'Nová SEO poptávka' : 'Nová poptávka z webu'}</h2>
+            <h2 style="margin:0 0 24px;font-size:20px">${typ.nadpis}</h2>
             <table style="width:100%;border-collapse:collapse">
               <tr><td style="padding:10px 0;border-bottom:1px solid #eee;color:#555;width:160px">Jméno</td><td style="padding:10px 0;border-bottom:1px solid #eee;font-weight:600">${jmeno}</td></tr>
               <tr><td style="padding:10px 0;border-bottom:1px solid #eee;color:#555">E-mail</td><td style="padding:10px 0;border-bottom:1px solid #eee;font-weight:600"><a href="mailto:${email}" style="color:#E83A3A">${email}</a></td></tr>
               <tr><td style="padding:10px 0;border-bottom:1px solid #eee;color:#555">Telefon</td><td style="padding:10px 0;border-bottom:1px solid #eee;font-weight:600">${telefon || '—'}</td></tr>
-              ${jeSeo ? seoRadky : webRadky}
+              ${jeApp ? appRadky : jeSeo ? seoRadky : webRadky}
             </table>
             ${poznamka}
           </div>

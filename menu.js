@@ -1,27 +1,29 @@
 // Vysouvací menu z pravého kraje (hlavní stránka i podstránky). Vloží tlačítko „Menu“ do horní lišty.
 (function () {
+  // Popisek: text, nebo [cs, en, pl] u stránek, které mají překlad.
   const SECTIONS = [
     { title: 'maxxweb', links: [
-      ['/', 'Úvod'],
-      ['/#cenik', 'Ceník'],
-      ['/#portfolio', 'Naše práce'],
-      ['/#kontakt', 'Kontakt'],
+      ['/', ['Úvod', 'Home', 'Strona główna']],
+      ['/reference.html', ['Reference', 'Our work', 'Realizacje']],
+      ['/o-nas.html', ['O nás', 'About us', 'O nas']],
+      ['/#kontakt', ['Kontakt', 'Contact', 'Kontakt']],
     ] },
-    { title: 'Služby', links: [
+    { title: ['Služby a ceny', 'Services and prices', 'Usługi i ceny'], links: [
+      ['/cenik.html', ['Weby a ceník', 'Websites and prices', 'Strony i cennik']],
+      ['/seo.html', 'SEO'],
+      ['/firemni-systemy.html', ['Firemní systémy', 'Company systems', 'Systemy firmowe']],
+    ] },
+    { title: ['Weby podle oboru', 'Websites by industry (Czech)', 'Strony wg branży (po czesku)'], links: [
       ['/tvorba-webovych-stranek.html', 'Tvorba webových stránek'],
       ['/web-pro-zivnostniky.html', 'Web pro živnostníky'],
       ['/web-pro-kadernictvi-a-barbery.html', 'Web pro kadeřnictví a barbery'],
       ['/web-pro-remeslniky.html', 'Web pro řemeslníky'],
-    ] },
-    { title: 'Ceny a otázky', links: [
       ['/kolik-stoji-web.html', 'Kolik stojí web'],
       ['/tvorba-webovych-stranek.html#faq', 'Časté otázky'],
     ] },
-    { title: 'Reference', links: [
-      ['/reference/ever-clean-car.html', 'Ever Clean Car'],
-      ['/reference/destiny-barber.html', 'Destiny Barber'],
-    ] },
   ];
+  const CTA = ['Chci web za týden', 'I want a website in a week', 'Chcę stronę w tydzień'];
+  const t = v => Array.isArray(v) ? v[Math.max(0, ['cs', 'en', 'pl'].indexOf(document.documentElement.lang))] : v;
 
   const css = `
   .mx-menu-btn{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid rgba(255,255,255,.18);color:#F9F9F7;font:600 14px 'DM Sans',system-ui,sans-serif;padding:9px 14px;border-radius:100px;cursor:pointer;margin-left:16px;flex-shrink:0}
@@ -69,19 +71,24 @@
     bar.appendChild(btn);
 
     const here = location.pathname;
-    const sections = SECTIONS.map(s => `<div class="mx-sec"><h4>${s.title}</h4>${
-      s.links.map(([href, label]) => `<a href="${href}"${href === here ? ' aria-current="page"' : ''}>${label}</a>`).join('')
+    const sections = () => SECTIONS.map(s => `<div class="mx-sec"><h4>${t(s.title)}</h4>${
+      s.links.map(([href, label]) => `<a href="${href}"${href === here ? ' aria-current="page"' : ''}>${t(label)}</a>`).join('')
     }</div>`).join('');
 
     const wrap = document.createElement('div');
     wrap.innerHTML = `<div class="mx-backdrop" data-mx-close></div>
       <aside class="mx-drawer" id="mxDrawer" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
         <div class="mx-head"><a href="/"><img src="/logo.png" alt="maxxweb"></a><button type="button" class="mx-close" data-mx-close aria-label="Zavřít menu">×</button></div>
-        <div class="mx-body" role="navigation" aria-label="Stránky webu">${sections}</div>
-        <div class="mx-foot"><a class="mx-cta" href="/#kontakt">Chci web za týden</a><a class="mx-phone" href="tel:+420604419420">+420 604 419 420 · office@maxxweb.cz</a></div>
+        <div class="mx-body" role="navigation" aria-label="Stránky webu">${sections()}</div>
+        <div class="mx-foot"><a class="mx-cta" href="/#kontakt">${t(CTA)}</a><a class="mx-phone" href="tel:+420604419420">+420 604 419 420 · office@maxxweb.cz</a></div>
       </aside>`;
     document.body.appendChild(wrap);
     const drawer = wrap.querySelector('.mx-drawer');
+
+    document.addEventListener('maxxweb:lang', () => {
+      wrap.querySelector('.mx-body').innerHTML = sections();
+      wrap.querySelector('.mx-cta').textContent = t(CTA);
+    });
 
     const open = () => {
       document.documentElement.classList.add('mx-open');

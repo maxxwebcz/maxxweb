@@ -64,7 +64,7 @@
   ],
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
-    "name": "Tvorba webových stránek",
+    "name": "Weby a firemní systémy",
     "itemListElement": [
       {
         "@type": "Offer",
@@ -97,6 +97,15 @@
           "@type": "Service",
           "name": "Tvorba prémiového webu"
         }
+      },
+      {
+        "@type": "Offer",
+        "name": "Interní systém pro firmu",
+        "description": "Firemní aplikace na míru: docházka, výkonnost a výdělky zaměstnanců na jednom místě",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Vývoj interních firemních systémů"
+        }
       }
     ]
   }
@@ -105,1231 +114,23 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display&display=swap" rel="stylesheet">
-<style>
-:root {
-  --red: #E83A3A;
-  --red-dim: rgba(232,58,58,0.15);
-  --red-glow: rgba(232,58,58,0.35);
-  --black: #080808;
-  --black2: #111111;
-  --black3: #181818;
-  --white: #F9F9F7;
-  --white2: #EFEFED;
-  --slate: #8a8a8a;
-  --slate2: #555;
-  --border: rgba(255,255,255,0.07);
-  --border-light: rgba(0,0,0,0.08);
-}
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-
-body {
-  font-family: 'DM Sans', sans-serif;
-  background: var(--black);
-  color: var(--white);
-  font-size: 16px;
-  line-height: 1.6;
-  overflow-x: hidden;
-  
-}
-
-/* ─── LANG SWITCHER ─── */
-.lang-switcher {
-  display: flex;
-  gap: 4px;
-  align-items: center;
-  margin-left: 8px;
-  padding-left: 16px;
-  border-left: 1px solid var(--border);
-}
-.lang-btn {
-  background: none;
-  border: none;
-  font-size: 18px;
-  cursor: pointer;
-  padding: 4px;
-  border-radius: 6px;
-  opacity: 0.4;
-  transition: opacity 0.2s, transform 0.2s;
-  line-height: 1;
-}
-.lang-btn:hover { opacity: 0.8; transform: scale(1.1); }
-.lang-btn.active { opacity: 1; }
-
-/* ─── NAV ─── */
-nav {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 1000;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 48px;
-  height: 72px;
-  transition: background 0.4s, backdrop-filter 0.4s, border-color 0.4s;
-  border-bottom: 1px solid transparent;
-}
-nav.scrolled {
-  background: rgba(8,8,8,0.85);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-color: var(--border);
-}
-.nav-logo img { height: 32px; width: auto; }
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 40px;
-  list-style: none;
-}
-.nav-links a {
-  color: rgba(249,249,247,0.6);
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  transition: color 0.2s;
-}
-.nav-links a:hover { color: var(--white); }
-.nav-cta {
-  background: var(--red) !important;
-  color: var(--white) !important;
-  padding: 10px 22px !important;
-  border-radius: 100px !important;
-  font-weight: 600 !important;
-  font-size: 14px !important;
-  letter-spacing: 0 !important;
-  transition: transform 0.2s, box-shadow 0.2s !important;
-}
-.nav-cta:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 8px 30px rgba(232,58,58,0.4) !important;
-}
-
-/* ─── HERO ─── */
-.hero {
-  position: relative;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 120px 48px 80px;
-  overflow: hidden;
-}
-
-/* Animated grid */
-.hero-grid {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-#heroCanvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0.7;
-}
-
-/* Mouse-following glow */
-.hero-glow {
-  position: absolute;
-  width: 500px;
-  height: 500px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(232,58,58,0.14) 0%, transparent 70%);
-  pointer-events: none;
-  transform: translate(-50%, -50%);
-  transition: left 0.8s cubic-bezier(0.23,1,0.32,1), top 0.8s cubic-bezier(0.23,1,0.32,1);
-  will-change: left, top;
-}
-
-.hero-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(232,58,58,0.12);
-  border: 1px solid rgba(232,58,58,0.25);
-  color: var(--red);
-  font-size: 13px;
-  font-weight: 500;
-  padding: 8px 18px;
-  border-radius: 100px;
-  margin-bottom: 40px;
-  letter-spacing: 0.04em;
-  animation: fadeDown 0.8s cubic-bezier(0.23,1,0.32,1) both;
-}
-.hero-tag::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  background: var(--red);
-  border-radius: 50%;
-  animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(0.7); }
-}
-
-.hero h1 {
-  font-family: 'DM Serif Display', serif;
-  font-size: clamp(56px, 9vw, 130px);
-  font-weight: 800;
-  line-height: 1.0;
-  letter-spacing: -0.04em;
-  margin-bottom: 32px;
-  animation: fadeUp 0.9s 0.1s cubic-bezier(0.23,1,0.32,1) both;
-}
-.hero h1 .line { display: block; overflow: visible; padding-bottom: 0.05em; }
-.hero h1 .accent { color: var(--red); }
-.hero h1 .outline {
-  -webkit-text-stroke: 1.5px rgba(249,249,247,0.25);
-  color: transparent;
-}
-
-.hero-sub {
-  font-size: 17px;
-  color: rgba(249,249,247,0.5);
-  max-width: 460px;
-  line-height: 1.65;
-  margin-bottom: 48px;
-  animation: fadeUp 0.9s 0.2s cubic-bezier(0.23,1,0.32,1) both;
-}
-
-.hero-buttons {
-  display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
-  justify-content: center;
-  animation: fadeUp 0.9s 0.3s cubic-bezier(0.23,1,0.32,1) both;
-}
-
-.btn-primary {
-  background: var(--red);
-  color: var(--white);
-  padding: 16px 36px;
-  border-radius: 100px;
-  font-weight: 600;
-  font-size: 15px;
-  text-decoration: none;
-  border: none;
-  
-  transition: transform 0.25s, box-shadow 0.25s;
-  display: inline-block;
-}
-.btn-primary:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 20px 50px rgba(232,58,58,0.45);
-}
-
-.btn-outline {
-  background: transparent;
-  color: rgba(249,249,247,0.6);
-  padding: 16px 36px;
-  border-radius: 100px;
-  font-weight: 500;
-  font-size: 15px;
-  text-decoration: none;
-  border: 1px solid rgba(255,255,255,0.12);
-  
-  transition: color 0.25s, border-color 0.25s;
-  display: inline-block;
-}
-.btn-outline:hover {
-  color: var(--white);
-  border-color: rgba(255,255,255,0.35);
-}
-
-.hero-scroll {
-  position: absolute;
-  bottom: 40px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  animation: fadeUp 1s 0.8s both;
-}
-.hero-scroll span {
-  font-size: 11px;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: rgba(255,255,255,0.25);
-}
-.scroll-line {
-  width: 1px;
-  height: 48px;
-  background: linear-gradient(to bottom, rgba(232,58,58,0.8), transparent);
-  animation: scrollLine 1.5s 1.2s ease-in-out infinite;
-}
-@keyframes scrollLine {
-  0% { transform: scaleY(0); transform-origin: top; opacity: 0; }
-  50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
-  100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
-}
-
-/* ─── STATS ─── */
-.stats-section {
-  background: var(--black);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  padding: 60px 48px;
-}
-.stats-inner {
-  max-width: 1100px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0;
-}
-.stat-item {
-  padding: 20px 48px;
-  text-align: center;
-  position: relative;
-}
-.stat-item:not(:last-child)::after {
-  content: '';
-  position: absolute;
-  right: 0; top: 10%; bottom: 10%;
-  width: 1px;
-  background: var(--border);
-}
-.stat-number {
-  font-family: 'DM Serif Display', serif;
-  font-size: 56px;
-  font-weight: 800;
-  color: var(--red);
-  line-height: 1;
-  letter-spacing: -0.03em;
-  margin-bottom: 8px;
-}
-.stat-label {
-  font-size: 13px;
-  color: var(--slate);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-/* ─── SECTIONS COMMON ─── */
-.section-dark { background: var(--black); padding: 120px 48px; }
-.section-light {
-  background: var(--white);
-  color: var(--black);
-  padding: 120px 48px;
-}
-.container { max-width: 1100px; margin: 0 auto; }
-
-.eyebrow {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--red);
-  margin-bottom: 20px;
-}
-.section-dark .eyebrow { color: var(--red); }
-.section-light .eyebrow { color: var(--red); }
-
-.display-title {
-  font-family: 'DM Serif Display', serif;
-  font-size: clamp(36px, 5vw, 64px);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  margin-bottom: 20px;
-}
-
-/* ─── VALUES ─── */
-.values-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1px;
-  background: var(--border);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  overflow: hidden;
-  margin-top: 64px;
-}
-.value-card {
-  background: var(--black2);
-  padding: 48px 40px;
-  position: relative;
-  transition: background 0.3s;
-}
-.value-card:hover { background: var(--black3); }
-.value-num {
-  font-family: 'DM Serif Display', serif;
-  font-size: 64px;
-  font-weight: 800;
-  color: rgba(232,58,58,0.28);
-  line-height: 1;
-  margin-bottom: 32px;
-  letter-spacing: -0.04em;
-  transition: color 0.3s;
-}
-.value-card:hover .value-num { color: rgba(232,58,58,0.42); }
-.value-card h3 {
-  font-family: 'DM Serif Display', serif;
-  font-size: 22px;
-  font-weight: 700;
-  margin-bottom: 12px;
-  color: var(--white);
-}
-.value-card p {
-  font-size: 15px;
-  color: var(--slate);
-  line-height: 1.7;
-}
-
-/* ─── PROCESS ─── */
-.process-list {
-  margin-top: 72px;
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-.process-item {
-  display: grid;
-  grid-template-columns: 80px 1fr 1fr;
-  align-items: center;
-  gap: 40px;
-  padding: 40px 0;
-  border-bottom: 1px solid var(--border-light);
-  transition: background 0.3s;
-}
-.process-item:first-child { border-top: 1px solid var(--border-light); }
-.process-item:hover { background: rgba(232,58,58,0.02); }
-.process-num {
-  font-family: 'DM Serif Display', serif;
-  font-size: 48px;
-  font-weight: 800;
-  color: rgba(0,0,0,0.08);
-  letter-spacing: -0.04em;
-  line-height: 1;
-}
-.process-item h3 {
-  font-family: 'DM Serif Display', serif;
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--black);
-}
-.process-item p {
-  font-size: 15px;
-  color: var(--slate2);
-  line-height: 1.7;
-}
-
-/* ─── PRICING ─── */
-.pricing-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  margin-top: 64px;
-}
-.plan {
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 48px 36px;
-  position: relative;
-  background: var(--black2);
-  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
-}
-.plan:hover {
-  transform: translateY(-6px);
-  border-color: rgba(232,58,58,0.3);
-  box-shadow: 0 30px 80px rgba(232,58,58,0.12);
-}
-.plan.featured {
-  border-color: var(--red);
-  background: linear-gradient(180deg, rgba(232,58,58,0.05) 0%, var(--black2) 35%);
-}
-.plan-badge {
-  position: absolute;
-  top: -13px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--red);
-  color: var(--white);
-  font-size: 11px;
-  font-weight: 700;
-  padding: 4px 14px;
-  border-radius: 100px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.plan-name {
-  font-family: 'DM Serif Display', serif;
-  font-size: 28px;
-  font-weight: 800;
-  margin-bottom: 8px;
-  letter-spacing: -0.02em;
-}
-.plan-desc {
-  font-size: 14px;
-  color: var(--slate);
-  margin-bottom: 40px;
-  line-height: 1.6;
-}
-.plan-features {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  margin-bottom: 40px;
-}
-.plan-features li {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  font-size: 14px;
-  color: rgba(249,249,247,0.75);
-  line-height: 1.5;
-}
-.plan-features li::before {
-  content: '';
-  width: 16px;
-  height: 16px;
-  min-width: 16px;
-  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='8' cy='8' r='7.5' stroke='%23E83A3A' stroke-opacity='0.4'/%3E%3Cpath d='M5 8l2 2 4-4' stroke='%23E83A3A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
-  margin-top: 1px;
-}
-.plan-cta {
-  display: block;
-  text-align: center;
-  padding: 14px 28px;
-  border-radius: 100px;
-  font-weight: 600;
-  font-size: 14px;
-  text-decoration: none;
-  
-  transition: all 0.25s;
-}
-.plan-cta-outline {
-  border: 1px solid var(--border);
-  color: rgba(249,249,247,0.6);
-}
-.plan-cta-outline:hover {
-  border-color: rgba(255,255,255,0.3);
-  color: var(--white);
-}
-.plan-cta-solid {
-  background: var(--red);
-  color: var(--white);
-  border: 1px solid transparent;
-}
-.plan-cta-solid:hover {
-  box-shadow: 0 12px 40px rgba(232,58,58,0.4);
-  transform: translateY(-1px);
-}
-
-/* ─── CONTACT ─── */
-.contact-section {
-  background: var(--black);
-  padding: 120px 48px;
-}
-.contact-grid {
-  display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 100px;
-  align-items: start;
-}
-.contact-left h2 {
-  font-family: 'DM Serif Display', serif;
-  font-size: clamp(40px, 5vw, 64px);
-  font-weight: 800;
-  line-height: 1.0;
-  letter-spacing: -0.03em;
-  margin-bottom: 24px;
-}
-.contact-left h2 .red { color: var(--red); }
-.contact-left > p {
-  font-size: 16px;
-  color: var(--slate);
-  line-height: 1.7;
-  margin-bottom: 48px;
-  max-width: 360px;
-}
-.contact-details {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-.contact-detail {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-.contact-detail-icon {
-  width: 40px;
-  height: 40px;
-  background: var(--black2);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
-  flex-shrink: 0;
-}
-.contact-detail a, .contact-detail span {
-  font-size: 15px;
-  color: rgba(249,249,247,0.7);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-.contact-detail a:hover { color: var(--white); }
-
-/* ─── FORM ─── */
-.form-card {
-  background: var(--black2);
-  border: 1px solid var(--border);
-  border-radius: 24px;
-  padding: 48px;
-}
-.form-title {
-  font-family: 'DM Serif Display', serif;
-  font-size: 22px;
-  font-weight: 700;
-  margin-bottom: 32px;
-  letter-spacing: -0.02em;
-}
-.form-group { margin-bottom: 20px; }
-.form-group label {
-  display: block;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--slate);
-  margin-bottom: 8px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.form-group input,
-.form-group select,
-.form-group textarea {
-  width: 100%;
-  background: rgba(255,255,255,0.04);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  color: var(--white);
-  font-size: 15px;
-  font-family: 'DM Sans', sans-serif;
-  padding: 14px 16px;
-  outline: none;
-  transition: border-color 0.2s, background 0.2s;
-  appearance: none;
-  -webkit-appearance: none;
-}
-.form-group input::placeholder { color: rgba(255,255,255,0.2); }
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-  border-color: rgba(232,58,58,0.5);
-  background: rgba(232,58,58,0.04);
-}
-
-/* Paket picker */
-.paket-picker {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  margin-top: 4px;
-}
-.paket-btn {
-  background: rgba(255,255,255,0.04);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  color: rgba(249,249,247,0.6);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 13px;
-  font-weight: 500;
-  padding: 12px 8px;
-  
-  transition: all 0.2s;
-  text-align: center;
-}
-.paket-btn:hover {
-  border-color: rgba(232,58,58,0.3);
-  color: var(--white);
-}
-.paket-btn.selected {
-  background: rgba(232,58,58,0.12);
-  border-color: var(--red);
-  color: var(--red);
-  font-weight: 600;
-}
-
-/* Promo */
-.promo-group { margin-bottom: 20px; }
-.promo-group label {
-  display: block;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--slate);
-  margin-bottom: 8px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.promo-input-wrap {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-.promo-input-wrap svg {
-  position: absolute;
-  left: 14px;
-  width: 16px;
-  height: 16px;
-  color: var(--slate);
-  pointer-events: none;
-}
-.promo-input-wrap input {
-  width: 100%;
-  background: rgba(255,255,255,0.04);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  color: var(--white);
-  font-size: 15px;
-  font-family: 'DM Sans', sans-serif;
-  padding: 14px 16px 14px 42px;
-  outline: none;
-  transition: border-color 0.2s, background 0.2s;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-.promo-input-wrap input::placeholder { color: rgba(255,255,255,0.2); text-transform: none; letter-spacing: 0; }
-.promo-input-wrap input:focus { border-color: rgba(232,58,58,0.5); background: rgba(232,58,58,0.04); }
-.promo-badge {
-  position: absolute;
-  right: 12px;
-  background: rgba(232,58,58,0.12);
-  color: var(--red);
-  font-size: 11px;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 100px;
-  opacity: 0;
-  transition: opacity 0.2s;
-  pointer-events: none;
-  white-space: nowrap;
-}
-.promo-check-icon {
-  position: absolute;
-  right: 12px;
-  color: var(--red);
-  opacity: 0;
-  transition: opacity 0.2s;
-  pointer-events: none;
-}
-.promo-input-wrap input:not(:placeholder-shown) ~ .promo-badge { opacity: 1; }
-.promo-hint {
-  font-size: 12px;
-  color: var(--slate);
-  margin-top: 6px;
-}
-
-/* Consent */
-.consent-wrap {
-  background: rgba(255,255,255,0.02);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 16px;
-  margin-bottom: 24px;
-}
-.consent-label {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  cursor: pointer;
-}
-.consent-label input[type="checkbox"] {
-  width: 16px;
-  height: 16px;
-  min-width: 16px;
-  margin-top: 2px;
-  accent-color: var(--red);
-  cursor: pointer;
-}
-.consent-text {
-  font-size: 12px;
-  color: var(--slate);
-  line-height: 1.6;
-}
-.consent-text a { color: rgba(249,249,247,0.5); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.15); }
-.consent-text a:hover { color: var(--white); }
-.consent-error {
-  font-size: 12px;
-  color: var(--red);
-  margin-top: 8px;
-  display: none;
-}
-.consent-error.visible { display: block; }
-
-.form-submit {
-  width: 100%;
-  background: var(--red);
-  color: var(--white);
-  border: none;
-  border-radius: 100px;
-  padding: 16px 32px;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 15px;
-  font-weight: 600;
-  
-  transition: transform 0.25s, box-shadow 0.25s;
-  letter-spacing: 0.01em;
-}
-.form-submit:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 16px 50px rgba(232,58,58,0.4);
-}
-.form-submit:disabled { opacity: 0.5; transform: none; box-shadow: none; }
-.form-note {
-  text-align: center;
-  font-size: 12px;
-  color: var(--slate);
-  margin-top: 12px;
-}
-
-/* ─── FOOTER ─── */
-footer {
-  background: var(--black);
-  border-top: 1px solid var(--border);
-  padding: 48px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
-}
-.footer-logo img { height: 28px; width: auto; filter: invert(1) opacity(0.6); }
-.footer-tagline {
-  font-size: 14px;
-  color: var(--slate);
-}
-.footer-legal {
-  font-size: 12px;
-  color: rgba(255,255,255,0.2);
-  text-align: center;
-}
-.footer-links {
-  display: flex;
-  gap: 28px;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-.footer-links a {
-  color: rgba(255,255,255,0.3);
-  text-decoration: none;
-  font-size: 12px;
-  transition: color 0.2s;
-}
-.footer-links a:hover { color: rgba(255,255,255,0.7); }
-
-/* ─── PORTFOLIO ─── */
-.portfolio-item {
-  display: grid;
-  grid-template-columns: 1.6fr 1fr;
-  gap: 64px;
-  align-items: center;
-  margin-bottom: 48px;
-}
-
-.browser-mockup {
-  border-radius: 14px;
-  overflow: hidden;
-  border: 1px solid rgba(255,255,255,0.1);
-  box-shadow: 0 40px 100px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.05);
-  background: #1a1a1a;
-  transition: transform 0.4s cubic-bezier(0.23,1,0.32,1), box-shadow 0.4s;
-}
-.browser-mockup:hover {
-  transform: translateY(-6px) scale(1.01);
-  box-shadow: 0 60px 120px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.08), 0 0 80px rgba(232,58,58,0.08);
-}
-
-.browser-bar {
-  background: #242424;
-  padding: 12px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid rgba(255,255,255,0.06);
-}
-.browser-dots {
-  display: flex;
-  gap: 6px;
-}
-.browser-dots span {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.15);
-}
-.browser-dots span:nth-child(1) { background: #ff5f57; }
-.browser-dots span:nth-child(2) { background: #febc2e; }
-.browser-dots span:nth-child(3) { background: #28c840; }
-
-.browser-url {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 6px;
-  padding: 5px 14px;
-  font-size: 12px;
-  color: rgba(255,255,255,0.4);
-  font-family: 'DM Sans', sans-serif;
-  letter-spacing: 0.01em;
-}
-.browser-url svg { opacity: 0.4; }
-
-.browser-screen {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 16/9;
-  background: #111;
-}
-.browser-screen iframe {
-  width: 1440px;
-  height: 900px;
-  border: none;
-  transform: scale(0.556);
-  transform-origin: top left;
-  pointer-events: none;
-  display: block;
-}
-.browser-mockup:hover .browser-screen img {
-  transform: none;
-}
-
-.screen-overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(0,0,0,0);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: background 0.3s, opacity 0.3s;
-}
-.browser-mockup:hover .screen-overlay {
-  background: rgba(0,0,0,0.5);
-  opacity: 1;
-}
-.screen-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--white);
-  color: var(--black);
-  padding: 12px 24px;
-  border-radius: 100px;
-  font-weight: 600;
-  font-size: 14px;
-  text-decoration: none;
-  
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-.screen-btn:hover {
-  transform: scale(1.05);
-  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-}
-
-/* Fallback když screenshot API nefunguje */
-.browser-screen.screenshot-fallback {
-  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.browser-screen.screenshot-fallback::after {
-  content: 'scstavby.cz';
-  color: rgba(255,255,255,0.3);
-  font-size: 14px;
-}
-
-.portfolio-meta { padding: 20px 0; }
-.portfolio-tag {
-  display: inline-block;
-  background: rgba(232,58,58,0.12);
-  border: 1px solid rgba(232,58,58,0.25);
-  color: var(--red);
-  font-size: 11px;
-  font-weight: 600;
-  padding: 4px 12px;
-  border-radius: 100px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 16px;
-}
-.portfolio-title {
-  font-family: 'DM Serif Display', serif;
-  font-size: 32px;
-  font-weight: 400;
-  color: var(--white);
-  margin-bottom: 14px;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-}
-.portfolio-desc {
-  font-size: 15px;
-  color: var(--slate);
-  line-height: 1.75;
-  margin-bottom: 24px;
-}
-.portfolio-features {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.portfolio-features span {
-  background: rgba(255,255,255,0.05);
-  border: 1px solid var(--border);
-  color: rgba(249,249,247,0.5);
-  font-size: 12px;
-  padding: 5px 12px;
-  border-radius: 100px;
-}
-
-.portfolio-more {
-  margin-top: 16px;
-}
-.portfolio-more-inner {
-  border: 1px dashed rgba(255,255,255,0.12);
-  border-radius: 20px;
-  padding: 48px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  text-align: center;
-  transition: border-color 0.3s;
-}
-.portfolio-more-inner:hover { border-color: rgba(232,58,58,0.3); }
-.portfolio-more-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  border: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 24px;
-  color: var(--slate);
-  font-weight: 300;
-}
-.portfolio-more-inner p {
-  font-size: 16px;
-  color: var(--slate);
-}
-
-@media (max-width: 900px) {
-  .portfolio-item { grid-template-columns: 1fr; gap: 32px; }
-  .portfolio-more-inner { padding: 32px 24px; }
-}
-
-/* ─── REVIEWS ─── */
-.reviews-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-
-/* Center last row of 2 using flexbox wrapper trick */
-.reviews-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
-  justify-content: center;
-}
-.review-card {
-  flex: 1 1 calc(33.333% - 24px);
-  max-width: calc(33.333% - 16px);
-  min-width: 280px;
-  background: var(--white2);
-  border: 1px solid var(--border-light);
-  border-radius: 20px;
-  padding: 36px 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  transition: transform 0.3s, box-shadow 0.3s;
-}
-.review-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 50px rgba(0,0,0,0.08);
-}
-.review-stars {
-  color: var(--red);
-  font-size: 18px;
-  letter-spacing: 2px;
-}
-.review-text {
-  font-size: 15px;
-  line-height: 1.75;
-  color: #333;
-  flex: 1;
-  font-style: italic;
-}
-.review-author {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border-light);
-}
-.review-avatar {
-  width: 40px;
-  height: 40px;
-  min-width: 40px;
-  border-radius: 50%;
-  background: var(--red);
-  color: white;
-  font-size: 16px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'DM Serif Display', serif;
-}
-.review-name {
-  font-weight: 600;
-  font-size: 14px;
-  color: var(--black);
-}
-.review-role {
-  font-size: 12px;
-  color: var(--slate2);
-  margin-top: 2px;
-}
-
-@media (max-width: 900px) {
-  .review-card { flex: 1 1 100%; max-width: 100%; }
-  .reviews-grid::after { display: none; }
-}
-
-/* ─── COOKIE BANNER ─── */
-.cookie-banner {
-  position: fixed;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: rgba(24,24,24,0.95);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 16px 24px;
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  z-index: 9998;
-  max-width: 680px;
-  width: calc(100% - 48px);
-  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
-}
-.cookie-banner.hidden { display: none; }
-.cookie-text {
-  flex: 1;
-  font-size: 13px;
-  color: rgba(255,255,255,0.5);
-  line-height: 1.5;
-}
-.cookie-text a { color: rgba(255,255,255,0.6); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.2); }
-.cookie-actions { display: flex; gap: 8px; flex-shrink: 0; }
-.btn-cookie-accept {
-  background: var(--red);
-  color: var(--white);
-  border: none;
-  border-radius: 100px;
-  padding: 8px 18px;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.btn-cookie-reject {
-  background: none;
-  color: rgba(255,255,255,0.4);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 100px;
-  padding: 8px 18px;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 13px;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.btn-cookie-reject:hover { color: rgba(255,255,255,0.7); }
-
-/* ─── ANIMATIONS ─── */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes fadeDown {
-  from { opacity: 0; transform: translateY(-16px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.8s cubic-bezier(0.23,1,0.32,1), transform 0.8s cubic-bezier(0.23,1,0.32,1);
-}
-.reveal.visible { opacity: 1; transform: translateY(0); }
-.reveal-scale {
-  opacity: 0;
-  transform: scale(0.96);
-  transition: opacity 0.7s cubic-bezier(0.23,1,0.32,1), transform 0.7s cubic-bezier(0.23,1,0.32,1);
-}
-.reveal-scale.visible { opacity: 1; transform: scale(1); }
-.stagger { opacity: 0; transform: translateY(30px); transition: opacity 0.7s, transform 0.7s; }
-.stagger.visible { opacity: 1; transform: translateY(0); }
-
-/* ─── RESPONSIVE ─── */
-@media (max-width: 900px) {
-  nav { padding: 0 24px; height: 64px; }
-  .nav-links { gap: 20px; }
-  .nav-links li:not(:last-child) { display: none; }
-  .hero { padding: 100px 24px 80px; }
-  .stats-section { padding: 48px 24px; }
-  .stats-inner { grid-template-columns: 1fr; gap: 32px; }
-  .stat-item:not(:last-child)::after { display: none; }
-  .section-dark, .section-light, .contact-section { padding: 80px 24px; }
-  .values-grid { grid-template-columns: 1fr; }
-  .process-item { grid-template-columns: 48px 1fr; gap: 20px; }
-  .process-item p { display: none; }
-  .pricing-grid { grid-template-columns: 1fr; max-width: 400px; margin-left: auto; margin-right: auto; }
-  .contact-grid { grid-template-columns: 1fr; gap: 60px; }
-  .form-card { padding: 32px 24px; }
-  .paket-picker { grid-template-columns: repeat(2,1fr); }
-  footer { padding: 40px 24px; }
-  body { cursor: auto; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-}
-</style>
+<link rel="stylesheet" href="/hlavni.css" />
+<script>
+  // Sekce přesunuté na podstránky – staré odkazy s kotvou vedou dál správně.
+  { const cil = { '#cenik': '/cenik.html', '#seo': '/seo.html', '#systemy': '/firemni-systemy.html', '#recenze': '/reference.html', '#o-nas': '/o-nas.html' }[location.hash]; if (cil) location.replace(cil); }
+</script>
 </head>
 <body>
 
 <!-- NAV -->
 <nav id="mainNav">
-  <div class="nav-logo"><img src="/logo.png" alt="maxxweb" /></div>
+  <div class="nav-logo"><a href="/"><img src="/logo.png" alt="maxxweb" /></a></div>
   <ul class="nav-links">
-    <li><a href="#o-nas" data-i18n="nav_about">O nás</a></li>
-    <li><a href="#cenik" data-i18n="nav_pricing">Ceník</a></li>
-    <li><a href="#kontakt" data-i18n="nav_contact">Kontakt</a></li>
-    <li><a href="#kontakt" class="nav-cta" data-i18n="nav_cta">Chci web za týden</a></li>
+    <li><a href="/cenik.html" data-i18n="nav_pricing">Ceník</a></li>
+    <li><a href="/seo.html" data-i18n="nav_seo">SEO</a></li>
+    <li><a href="/firemni-systemy.html" data-i18n="nav_sys">Firemní systémy</a></li>
+    <li><a href="/reference.html" data-i18n="nav_ref">Reference</a></li>
+    <li><a href="/#kontakt" class="nav-cta" data-i18n="nav_cta">Chci web za týden</a></li>
     <li class="lang-switcher">
       <button class="lang-btn active" data-lang="cs" onclick="setLang('cs')" title="Čeština">🇨🇿</button>
       <button class="lang-btn" data-lang="en" onclick="setLang('en')" title="English">🇬🇧</button>
@@ -1354,7 +155,7 @@ footer {
 
   <div class="hero-buttons">
     <a href="#kontakt" class="btn-primary" data-i18n="hero_btn1">Chci web za týden</a>
-    <a href="#cenik" class="btn-outline" data-i18n="hero_btn2">Zjistit více</a>
+    <a href="#sluzby" class="btn-outline" data-i18n="hero_btn2">Zjistit více</a>
   </div>
 
   <div class="hero-scroll">
@@ -1381,34 +182,30 @@ footer {
   </div>
 </div>
 
-<!-- VALUES -->
-<section class="section-dark" id="o-nas">
+<!-- SLUŽBY -->
+<section class="section-dark" id="sluzby">
   <div class="container">
-    <div class="reveal">
-      <div class="eyebrow" data-i18n="values_eyebrow">Proč maxxweb</div>
-      <h2 class="display-title" data-i18n="values_title">Weby bez<br>komplikací.</h2>
-    </div>
-    <div class="values-grid">
-      <div class="value-card reveal" style="transition-delay:0.1s">
-        <div class="value-num">01</div>
-        <h3 data-i18n="val1_title">Rychlost</h3>
-        <p data-i18n="val1_text">Web do týdne je slib, ne fráze. Víme, že každý den bez webu stojí peníze. Proto jsme tak rychlí.</p>
-      </div>
-      <div class="value-card reveal" style="transition-delay:0.2s">
-        <div class="value-num">02</div>
-        <h3 data-i18n="val2_title">Lidský přístup</h3>
-        <p data-i18n="val2_text">Mluvíme česky, ne IT žargonem. Klientem je řemeslník, kadeřnice, cukrářka — ne IT manažer.</p>
-      </div>
-      <div class="value-card reveal" style="transition-delay:0.3s">
-        <div class="value-num">03</div>
-        <h3 data-i18n="val3_title">Jasná cena</h3>
-        <p data-i18n="val3_text">Žádné skryté poplatky. Říkáme cenu dopředu a držíme se jí. Žádné překvapení v ceně.</p>
-      </div>
-      <div class="value-card reveal" style="transition-delay:0.4s">
-        <div class="value-num">04</div>
-        <h3 data-i18n="val4_title">Péče po spuštění</h3>
-        <p data-i18n="val4_text">Doživotní bezplatný info servis. Hlídáme termíny obnovení domény za vás — máte záruku, že vám nikdy nevyprší. A budoucí úpravy webu? Pro naše klienty vždy za výrazně nižší cenu než pro ostatní.</p>
-      </div>
+    <div class="eyebrow" data-i18n="sv_eyebrow">Co děláme</div>
+    <h2 class="display-title" data-i18n="sv_title">Vyberte si,<br>co potřebujete.</h2>
+    <div class="sv-grid">
+      <a class="sv-card" href="/cenik.html">
+        <h3 data-i18n="sv1">Webové stránky</h3>
+        <p data-i18n="sv1_d">Web na míru hotový do týdne, s pevnou cenou předem.</p>
+        <b data-i18n="plan1_price">od 19 900 Kč</b>
+        <span class="sv-link" data-i18n="sv1_l">Balíčky a ceny →</span>
+      </a>
+      <a class="sv-card" href="/seo.html">
+        <h3 data-i18n="sv2">SEO</h3>
+        <p data-i18n="sv2_d">Postaráme se, aby vás zákazníci na Googlu opravdu našli.</p>
+        <b data-i18n="sv2_p">od 4 990 Kč/měs.</b>
+        <span class="sv-link" data-i18n="sv2_l">Jak vám pomůžeme →</span>
+      </a>
+      <a class="sv-card" href="/firemni-systemy.html">
+        <h3 data-i18n="nav_sys">Firemní systémy</h3>
+        <p data-i18n="sv3_d">Docházka, výkonnost a výdělky týmu v jedné aplikaci na míru.</p>
+        <b data-i18n="sv3_p">cena podle rozsahu</b>
+        <span class="sv-link" data-i18n="sv3_l">Co systém umí →</span>
+      </a>
     </div>
   </div>
 </section>
@@ -1445,300 +242,32 @@ footer {
   </div>
 </section>
 
-<!-- PRICING -->
-<section class="section-dark" id="cenik">
-  <div class="container">
-    <div class="reveal">
-      <div class="eyebrow" data-i18n="pricing_eyebrow">Ceník</div>
-      <h2 class="display-title" data-i18n="pricing_title">Web na míru.<br>Cena předem.</h2>
-      <p style="color:var(--slate);font-size:16px;max-width:480px;margin-top:16px;line-height:1.7" data-i18n="pricing_desc">Ceny jsou orientační „od“. Každý web oceníme podle rozsahu a požadavků a pevnou cenu vám sdělíme ještě před zahájením prací — bez překvapení.</p>
-    </div>
-    <div class="pricing-grid">
-      <div class="plan reveal" style="transition-delay:0.1s">
-        <div class="plan-name" data-i18n="plan1_name">Základ</div>
-        <div class="plan-price" data-i18n="plan1_price" style="font-size:28px;font-weight:800;color:var(--white);margin:8px 0 12px;letter-spacing:-1px">od 19 900 Kč</div>
-        <div class="plan-desc" data-i18n="plan1_desc">Pro živnostníky a malé firmy, kteří potřebují solidní web rychle a bez komplikací.</div>
-        <ul class="plan-features">
-          <li data-i18n="plan1_f1">Responzivní web na míru</li>
-          <li data-i18n="plan1_f2">Jednostránkový web (scroll)</li>
-          <li data-i18n="plan1_f3">Kontaktní formulář</li>
-          <li data-i18n="plan1_f4">Doručení do 7 dní</li>
-          <li data-i18n="plan1_f5">2 kola revizí</li>
-        </ul>
-        <a href="#kontakt" class="plan-cta plan-cta-outline" onclick="vyberPaket('basic')" data-i18n="plan_cta">Zjistit cenu →</a>
-      </div>
-      <div class="plan featured reveal" style="transition-delay:0.2s">
-        <div class="plan-badge" data-i18n="plan_badge">Nejoblíbenější</div>
-        <div class="plan-name" data-i18n="plan2_name">Rozšířený</div>
-        <div class="plan-price" data-i18n="plan2_price" style="font-size:28px;font-weight:800;color:var(--white);margin:8px 0 12px;letter-spacing:-1px">od 39 900 Kč</div>
-        <div class="plan-desc" data-i18n="plan2_desc">Pro firmy, které chtějí víc než jen vizitku — blog, SEO, analytiku a rychlejší doručení.</div>
-        <ul class="plan-features">
-          <li data-i18n="plan2_f1">Vše ze Základu</li>
-          <li data-i18n="plan2_f2">Až 5 podstránek</li>
-          <li data-i18n="plan2_f3">Blog nebo aktuality</li>
-          <li data-i18n="plan2_f4">SEO optimalizace</li>
-          <li data-i18n="plan2_f5">Google Analytics</li>
-          <li data-i18n="plan2_f6">Prioritní doručení</li>
-        </ul>
-        <a href="#kontakt" class="plan-cta plan-cta-solid" onclick="vyberPaket('business')" data-i18n="plan_cta">Zjistit cenu →</a>
-      </div>
-      <div class="plan reveal" style="transition-delay:0.3s">
-        <div class="plan-name" data-i18n="plan3_name">Prémiový</div>
-        <div class="plan-price" data-i18n="plan3_price" style="font-size:28px;font-weight:800;color:var(--white);margin:8px 0 12px;letter-spacing:-1px">od 69 900 Kč</div>
-        <div class="plan-desc" data-i18n="plan3_desc">Kompletní řešení — e-shop, rezervace, vlastní funkce. Pro náročné klienty bez kompromisů.</div>
-        <ul class="plan-features">
-          <li data-i18n="plan3_f1">Vše z Rozšířeného</li>
-          <li data-i18n="plan3_f2">Neomezené podstránky</li>
-          <li data-i18n="plan3_f3">E-shop integrace</li>
-          <li data-i18n="plan3_f4">Rezervační systém</li>
-          <li data-i18n="plan3_f5">Prioritní podpora</li>
-          <li data-i18n="plan3_f6">3 kola revizí</li>
-        </ul>
-        <a href="#kontakt" class="plan-cta plan-cta-outline" onclick="vyberPaket('premium')" data-i18n="plan_cta">Zjistit cenu →</a>
-      </div>
-    </div>
-    <div class="reveal" style="margin-top:16px">
-      <div style="background:var(--black);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:40px 48px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap">
-        <div>
-          <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--slate);margin-bottom:8px" data-i18n="plan4_name">Systém na míru</div>
-          <div style="font-size:32px;font-weight:800;color:var(--white);letter-spacing:-1px;margin-bottom:4px" data-i18n="plan4_price">od 150 000 Kč</div>
-          <div style="color:var(--slate);font-size:15px;line-height:1.6;max-width:520px" data-i18n="plan4_desc">Web, který za vás prodává a obsluhuje zákazníky — online platby, rezervace s kapacitou, administrace pro tým, členství a předplatné, automatické e-maily a SMS. Například systém, který jsme postavili pro Ever Clean Car.</div>
-        </div>
-        <a href="#kontakt" class="btn-primary" onclick="vyberPaket('premium')" style="white-space:nowrap;flex-shrink:0" data-i18n="plan4_cta">Nezávazně poptat →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SEO SECTION -->
-<section class="section-light" id="seo">
-  <div class="container">
-    <div class="reveal" style="text-align:center;margin-bottom:16px">
-      <div class="eyebrow" data-i18n="seo_eyebrow">Online marketing</div>
-      <h2 class="display-title" data-i18n="seo_h2">Web nestačí.<br><span class="red">Musí vás najít.</span></h2>
-      <p style="color:var(--slate);font-size:16px;max-width:520px;margin:16px auto 0;line-height:1.7" data-i18n="seo_lead">Děláme SEO jednoduše a efektivně. Žádná čísla, kterým nerozumíte — jen jedna věc, na které záleží: <strong style="color:#111">kolik korun jste získali za každou investovanou korunu.</strong></p>
-    </div>
-
-    <!-- ROI highlight -->
-    <div class="reveal" style="margin:48px 0;display:flex;justify-content:center">
-      <div style="background:var(--black);border-radius:20px;padding:40px 56px;text-align:center;max-width:560px;width:100%">
-        <div style="font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--red);margin-bottom:12px" data-i18n="seo_roi_label">Průměrný výsledek klientů</div>
-        <div style="font-size:64px;font-weight:800;color:var(--white);line-height:1;letter-spacing:-2px">6,4×</div>
-        <div style="font-size:16px;color:rgba(249,249,247,0.5);margin-top:8px" data-i18n="seo_roi_sub">návratnost investice do SEO za 6 měsíců</div>
-        <div style="margin-top:24px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.08);font-size:14px;color:rgba(249,249,247,0.35)" data-i18n="seo_roi_ex">Investujete 10 000 Kč/měsíc → získáváte 64 000 Kč v obratu</div>
-      </div>
-    </div>
-
-    <!-- SEO pricing grid -->
-    <div class="pricing-grid" style="margin-top:0">
-      <div class="plan reveal" style="transition-delay:0.1s">
-        <div class="plan-name" style="color:#E83A3A" data-i18n="seo_p1">Základ</div>
-        <div style="font-size:28px;font-weight:800;color:var(--white);margin:8px 0 4px;letter-spacing:-1px">4 990 Kč<span style="font-size:14px;font-weight:400;color:var(--slate)" data-i18n="per_month">/měs.</span></div>
-        <div class="plan-desc" data-i18n="seo_p1_desc">Pro firmy, které chtějí začít se SEO bez velkých nákladů a vidět první výsledky.</div>
-        <ul class="plan-features">
-          <li data-i18n="seo_f_kw">Analýza klíčových slov</li>
-          <li data-i18n="seo_f_meta">Optimalizace meta tagů</li>
-          <li data-i18n="seo_f_report">Měsíční report výsledků</li>
-        </ul>
-        <a href="#kontakt" class="plan-cta plan-cta-outline" onclick="vyberSeo('seo-zaklad')" data-i18n="seo_start">Začít →</a>
-      </div>
-      <div class="plan reveal" style="transition-delay:0.2s">
-        <div class="plan-name" style="color:#E83A3A" data-i18n="seo_p2">Růst</div>
-        <div style="font-size:28px;font-weight:800;color:var(--white);margin:8px 0 4px;letter-spacing:-1px">9 990 Kč<span style="font-size:14px;font-weight:400;color:var(--slate)" data-i18n="per_month">/měs.</span></div>
-        <div class="plan-desc" data-i18n="seo_p2_desc">Pro firmy, které chtějí aktivně růst — více obsahu, lepší viditelnost, Google Business.</div>
-        <ul class="plan-features">
-          <li data-i18n="seo_f_all1">Vše ze Základu</li>
-          <li data-i18n="seo_f_content">Optimalizace obsahu webu</li>
-          <li data-i18n="seo_f_gbp">Správa Google Business</li>
-          <li data-i18n="seo_f_blog2">2 blogové články měsíčně</li>
-        </ul>
-        <a href="#kontakt" class="plan-cta plan-cta-outline" onclick="vyberSeo('seo-rust')" data-i18n="seo_start">Začít →</a>
-      </div>
-      <div class="plan featured reveal" style="transition-delay:0.3s">
-        <div class="plan-badge" data-i18n="plan_badge">Nejoblíbenější</div>
-        <div class="plan-name" style="color:#E83A3A">Pro</div>
-        <div style="font-size:28px;font-weight:800;color:var(--white);margin:8px 0 4px;letter-spacing:-1px">19 990 Kč<span style="font-size:14px;font-weight:400;color:var(--slate)" data-i18n="per_month">/měs.</span></div>
-        <div class="plan-desc" data-i18n="seo_p3_desc">Komplexní SEO péče — zpětné odkazy, obsah, audit, analýza konkurence. Výsledky, které vidíte.</div>
-        <ul class="plan-features">
-          <li data-i18n="seo_f_all2">Vše z Růstu</li>
-          <li data-i18n="seo_f_links">Budování zpětných odkazů</li>
-          <li data-i18n="seo_f_audit">Technický SEO audit</li>
-          <li data-i18n="seo_f_blog4">4 blogové články měsíčně</li>
-          <li data-i18n="seo_f_comp">Analýza konkurence</li>
-        </ul>
-        <a href="#kontakt" class="plan-cta plan-cta-solid" onclick="vyberSeo('seo-pro')" data-i18n="seo_start">Začít →</a>
-      </div>
-    </div>
-
-    <!-- Premium card full width -->
-    <div class="reveal" style="margin-top:16px">
-      <div style="background:var(--black);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:40px 48px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap">
-        <div>
-          <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--slate);margin-bottom:8px">Premium</div>
-          <div style="font-size:32px;font-weight:800;color:var(--white);letter-spacing:-1px;margin-bottom:4px">49 990 Kč<span style="font-size:16px;font-weight:400;color:var(--slate)" data-i18n="per_month">/měs.</span></div>
-          <div style="color:var(--slate);font-size:15px;line-height:1.6;max-width:480px" data-i18n="seo_p4_desc">Vše z Pro + PPC reklamy Google &amp; Meta, dedikovaný specialista, týdenní reporty a prioritní podpora 7 dní v týdnu. Pro firmy, které myslí na dominanci trhu.</div>
-        </div>
-        <a href="#kontakt" class="btn-primary" onclick="vyberSeo('seo-premium')" style="white-space:nowrap;flex-shrink:0" data-i18n="seo_premium_cta">Nezávazně poptat →</a>
-      </div>
-    </div>
-
-  </div>
-</section>
-
 <!-- PORTFOLIO -->
 <section class="section-dark" id="portfolio">
   <div class="container">
-    <div class="reveal" style="text-align:center;margin-bottom:72px">
-      <div class="eyebrow" data-i18n="portfolio_eyebrow">Naše práce</div>
-      <h2 class="display-title" data-i18n="portfolio_title">Weby, na které<br>jsme hrdí.</h2>
-      <p style="color:var(--slate);font-size:16px;max-width:440px;margin:16px auto 0;line-height:1.7" data-i18n="portfolio_desc">Každý web děláme na míru. Tady je ukázka toho, co pro naše klienty vytváříme.</p>
+    <div class="eyebrow" data-i18n="portfolio_eyebrow">Naše práce</div>
+    <h2 class="display-title" data-i18n="portfolio_title">Weby, na které<br>jsme hrdí.</h2>
+    <div class="work-grid">
+      <a class="work-card" href="/reference/ever-clean-car.html">
+        <img src="/img/ever-clean-car.jpg" width="1000" height="625" alt="Ever Clean Car" loading="lazy">
+        <h3>Ever Clean Car</h3>
+        <p data-i18n="portfolio_item_desc">Web pro čištění aut v Hodoníně — online rezervace s výběrem volného termínu, platba Apple Pay i Google Pay a roční členství.</p>
+        <span class="sv-link" data-i18n="ref_case">Případová studie →</span>
+      </a>
+      <a class="work-card" href="/reference/destiny-barber.html">
+        <img src="/img/destiny-barber.jpg" width="1000" height="625" alt="Destiny Barber" loading="lazy">
+        <h3>Destiny Barber</h3>
+        <p data-i18n="p2_portfolio_item_desc">Web pro barber shop v Krnově — ceník služeb, galerie prostředí, recenze z Googlu a rezervace termínu online.</p>
+        <span class="sv-link" data-i18n="ref_case">Případová studie →</span>
+      </a>
+      <a class="work-card" href="https://ortopediekrnov.cz" target="_blank" rel="noopener">
+        <img src="/img/ortohal-krnov.jpg" width="1000" height="625" alt="ORTOHAL Krnov" loading="lazy">
+        <h3>ORTOHAL Krnov</h3>
+        <p data-i18n="ort_desc">Web pro ortopedii v Krnově: online objednání na volný termín a interní systém pro ambulanci.</p>
+        <span class="sv-link" data-i18n="ref_visit">Zobrazit web →</span>
+      </a>
     </div>
-
-    <div class="portfolio-item reveal">
-      <div class="browser-mockup">
-        <div class="browser-bar">
-          <div class="browser-dots">
-            <span></span><span></span><span></span>
-          </div>
-          <div class="browser-url">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-            evercleancar.cz
-          </div>
-          <div style="width:52px"></div>
-        </div>
-        <div class="browser-screen">
-          <iframe src="https://www.evercleancar.cz" title="Ever Clean Car" loading="lazy" scrolling="no"></iframe>
-          <div class="screen-overlay">
-            <a href="https://www.evercleancar.cz" target="_blank" class="screen-btn" data-i18n="portfolio_view">
-              Zobrazit web <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="portfolio-meta">
-        <div class="portfolio-tag" data-i18n="portfolio_tag">Autodetailing</div>
-        <h3 class="portfolio-title"><a href="/reference/ever-clean-car.html" style="color:inherit;text-decoration:none">Ever Clean Car</a></h3>
-        <p class="portfolio-desc" data-i18n="portfolio_item_desc">Web pro čištění aut v Hodoníně — online rezervace s výběrem volného termínu, platba Apple Pay i Google Pay a roční členství.</p>
-        <div class="portfolio-features">
-          <span data-i18n="pf1">Online rezervace</span>
-          <span data-i18n="pf2">Platba kartou</span>
-          <span data-i18n="pf3">Ceník služeb</span>
-          <span data-i18n="pf4">Galerie před / po</span>
-        </div>
-      </div>
-    </div>
-
-
-    <div class="portfolio-item reveal">
-      <div class="browser-mockup">
-        <div class="browser-bar">
-          <div class="browser-dots">
-            <span></span><span></span><span></span>
-          </div>
-          <div class="browser-url">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-            destiny-barber.cz
-          </div>
-          <div style="width:52px"></div>
-        </div>
-        <div class="browser-screen">
-          <iframe src="https://destiny-barber.cz" title="Destiny Barber" loading="lazy" scrolling="no"></iframe>
-          <div class="screen-overlay">
-            <a href="https://destiny-barber.cz" target="_blank" class="screen-btn" data-i18n="portfolio_view">
-              Zobrazit web <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="portfolio-meta">
-        <div class="portfolio-tag" data-i18n="p2_portfolio_tag">Barber shop</div>
-        <h3 class="portfolio-title"><a href="/reference/destiny-barber.html" style="color:inherit;text-decoration:none">Destiny Barber</a></h3>
-        <p class="portfolio-desc" data-i18n="p2_portfolio_item_desc">Web pro barber shop v Krnově — ceník služeb, galerie prostředí, recenze z Googlu a rezervace termínu online.</p>
-        <div class="portfolio-features">
-          <span data-i18n="p2_pf1">Online rezervace</span>
-          <span data-i18n="p2_pf2">Ceník</span>
-          <span data-i18n="p2_pf3">Galerie</span>
-          <span data-i18n="p2_pf4">Recenze z Googlu</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="portfolio-more reveal" style="transition-delay:0.2s">
-      <div class="portfolio-more-inner">
-        <div class="portfolio-more-icon">+</div>
-        <p data-i18n="portfolio_next">Váš web by mohl být další.</p>
-        <a href="#kontakt" class="btn-primary" style="font-size:14px;padding:12px 28px" data-i18n="portfolio_start">Začít projekt →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- REVIEWS -->
-<section class="section-light" id="recenze">
-  <div class="container">
-    <div class="reveal" style="text-align:center;margin-bottom:64px">
-      <div class="eyebrow" data-i18n="reviews_eyebrow">Reference</div>
-      <h2 class="display-title" data-i18n="reviews_title">Co říkají<br>naši klienti.</h2>
-    </div>
-    <div class="reviews-grid">
-      <div class="review-card reveal" style="transition-delay:0.05s">
-        <div class="review-stars">★★★★★</div>
-        <p class="review-text" data-i18n="rev1_text">„Web byl hotový za 3 dny a vypadá přesně tak, jak jsem si představovala. Komunikace byla skvělá a celý proces byl velmi jednoduchý."</p>
-        <div class="review-author">
-          <div class="review-avatar">K</div>
-          <div>
-            <div class="review-name">Kateřina M.</div>
-            <div class="review-role" data-i18n="rev1_role">Kadeřnický salon, Brno</div>
-          </div>
-        </div>
-      </div>
-      <div class="review-card reveal" style="transition-delay:0.12s">
-        <div class="review-stars">★★★★★</div>
-        <p class="review-text" data-i18n="rev2_text">„Konečně web, který nevypadá jako z roku 2010. Přesně jsem potřeboval něco moderního a rychlého — a to dostal."</p>
-        <div class="review-author">
-          <div class="review-avatar">T</div>
-          <div>
-            <div class="review-name">Tomáš R.</div>
-            <div class="review-role" data-i18n="rev2_role">Elektrikář OSVČ, Praha</div>
-          </div>
-        </div>
-      </div>
-      <div class="review-card reveal" style="transition-delay:0.19s">
-        <div class="review-stars">★★★★★</div>
-        <p class="review-text" data-i18n="rev3_text">„Čekal jsem, že to bude složité. Nebylo. Od prvního kontaktu po hotové stránky neuběhl ani týden a vše bylo hotovo. Cena se taky dodržela. Doporučuju."</p>
-        <div class="review-author">
-          <div class="review-avatar">M</div>
-          <div>
-            <div class="review-name">Martin H.</div>
-            <div class="review-role" data-i18n="rev3_role">Stavebnictví, Krnov</div>
-          </div>
-        </div>
-      </div>
-      <div class="review-card reveal" style="transition-delay:0.26s">
-        <div class="review-stars">★★★★★</div>
-        <p class="review-text" data-i18n="rev4_text">„Cena odpovídala domluvě — žádné překvapení na faktuře. To jsem od jiných agentur nezažila. Doporučuji každé malé firmě."</p>
-        <div class="review-author">
-          <div class="review-avatar">L</div>
-          <div>
-            <div class="review-name">Lucie P.</div>
-            <div class="review-role" data-i18n="rev4_role">Cukrárna, Ostrava</div>
-          </div>
-        </div>
-      </div>
-      <div class="review-card reveal" style="transition-delay:0.33s">
-        <div class="review-stars">★★★★★</div>
-        <p class="review-text" data-i18n="rev5_text">„Měl jsem jen logo a hrubou představu. Tým se se mnou spojil, pochopil co potřebuji a výsledek předčil moje očekávání."</p>
-        <div class="review-author">
-          <div class="review-avatar">J</div>
-          <div>
-            <div class="review-name">Jan V.</div>
-            <div class="review-role" data-i18n="rev5_role">Instalatér, Svitavy</div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <div style="margin-top:48px"><a href="/reference.html" class="btn-outline" data-i18n="ref_all">Všechny reference →</a></div>
   </div>
 </section>
 
@@ -1777,6 +306,7 @@ footer {
         <div style="display:flex;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:4px;margin-bottom:28px;gap:4px">
           <button type="button" id="switchWeb" onclick="switchService('web')" style="flex:1;padding:10px;border:none;border-radius:9px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all 0.2s;background:var(--red);color:#fff" data-i18n="sw_web">🌐 Chci web</button>
           <button type="button" id="switchSeo" onclick="switchService('seo')" style="flex:1;padding:10px;border:none;border-radius:9px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all 0.2s;background:transparent;color:rgba(255,255,255,0.5)" data-i18n="sw_seo">📈 Chci SEO</button>
+          <button type="button" id="switchApp" onclick="switchService('app')" style="flex:1;padding:10px;border:none;border-radius:9px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all 0.2s;background:transparent;color:rgba(255,255,255,0.5)" data-i18n="sw_app">🧩 Chci systém</button>
         </div>
         <input type="hidden" id="sluzba" name="sluzba" value="web" />
 
@@ -1851,6 +381,34 @@ footer {
             </div>
           </div>
 
+          <!-- SYSTÉM FIELDS -->
+          <div id="appFields" style="display:none">
+            <div class="form-group">
+              <label data-i18n="app_q_size">Kolik máte zaměstnanců?</label>
+              <div class="paket-picker" id="appVelikostPicker">
+                <button type="button" class="paket-btn" data-val="1-10" onclick="selectAppVelikost(this)">1–10</button>
+                <button type="button" class="paket-btn" data-val="11-50" onclick="selectAppVelikost(this)">11–50</button>
+                <button type="button" class="paket-btn" data-val="51+" onclick="selectAppVelikost(this)">51+</button>
+              </div>
+              <input type="hidden" id="appVelikost" name="appVelikost" value="" />
+            </div>
+            <div class="form-group">
+              <label data-i18n="app_q_need">Co má systém umět?</label>
+              <div class="paket-picker" id="appFunkcePicker" style="flex-wrap:wrap">
+                <button type="button" class="paket-btn" data-val="dochazka" onclick="toggleAppFunkce(this)" data-i18n="app_f1">Docházka</button>
+                <button type="button" class="paket-btn" data-val="vykonnost" onclick="toggleAppFunkce(this)" data-i18n="app_f2">Výkonnost</button>
+                <button type="button" class="paket-btn" data-val="vydelky" onclick="toggleAppFunkce(this)" data-i18n="app_f3">Výdělky</button>
+                <button type="button" class="paket-btn" data-val="smeny" onclick="toggleAppFunkce(this)" data-i18n="app_o_smeny">Směny</button>
+                <button type="button" class="paket-btn" data-val="zakazky" onclick="toggleAppFunkce(this)" data-i18n="app_o_zakazky">Zakázky</button>
+                <button type="button" class="paket-btn" data-val="sklad" onclick="toggleAppFunkce(this)" data-i18n="app_o_sklad">Sklad</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="appPopis" data-i18n="app_q_text">Popište krátce, co potřebujete *</label>
+              <input type="text" id="appPopis" name="appPopis" maxlength="500" placeholder="Např. docházku pro 12 lidí a přehled výdělků podle zakázek..." data-i18n-ph="app_q_text_ph" />
+            </div>
+          </div>
+
           <div class="promo-group">
             <label for="promokod"><span data-i18n="promo_label">Promo kód</span> <span style="color:var(--slate);font-weight:400;text-transform:none;letter-spacing:0" data-i18n="optional">(nepovinné)</span></label>
             <div class="promo-input-wrap">
@@ -1894,6 +452,9 @@ footer {
     <a href="/web-pro-kadernictvi-a-barbery.html">Web pro kadeřnictví a barbery</a>
     <a href="/web-pro-remeslniky.html">Web pro řemeslníky</a>
     <a href="/kolik-stoji-web.html">Kolik stojí web</a>
+    <a href="/firemni-systemy.html" data-i18n="footer_app">Interní systémy pro firmy</a>
+    <a href="/seo.html">SEO</a>
+    <a href="/o-nas.html" data-i18n="nav_about">O nás</a>
   </div>
 </footer>
 
@@ -1909,384 +470,9 @@ footer {
   </div>
 </div>
 
+<script src="/preklady.js"></script>
 <script>
   // ── i18n translations ──────────────────────────────────
-  const translations = {
-    cs: {
-      nav_about: 'O nás', nav_pricing: 'Ceník', nav_contact: 'Kontakt', nav_cta: 'Chci web za týden',
-      hero_tag: 'Doručení za 4 dny', hero_h1_1: 'Web hotový', hero_h1_2: 'za týden.',
-      hero_sub: 'Děláme weby pro živnostníky a malé firmy.<br>Bez byrokracie, bez zbytečných otázek.',
-      hero_btn1: 'Chci web za týden', hero_btn2: 'Zjistit více', scroll: 'Scroll',
-      stat1_num: '4 dny', stat1_label: 'Průměrné doručení', stat2_label: 'Spokojených klientů', stat3_label: 'Fixní cena předem',
-      values_eyebrow: 'Proč maxxweb', values_title: 'Weby bez<br>komplikací.',
-      val1_title: 'Rychlost', val1_text: 'Web do týdne je slib, ne fráze. Víme, že každý den bez webu stojí peníze. Proto jsme tak rychlí.',
-      val2_title: 'Lidský přístup', val2_text: 'Mluvíme česky, ne IT žargonem. Klientem je řemeslník, kadeřnice, cukrářka — ne IT manažer.',
-      val3_title: 'Jasná cena', val3_text: 'Žádné skryté poplatky. Říkáme cenu dopředu a držíme se jí. Žádné překvapení v ceně.',
-      val4_title: 'Péče po spuštění', val4_text: 'Doživotní bezplatný info servis. Hlídáme termíny obnovení domény za vás — máte záruku, že vám nikdy nevyprší. A budoucí úpravy webu? Pro naše klienty vždy za výrazně nižší cenu než pro ostatní.',
-      process_eyebrow: 'Jak to funguje', process_title: 'Od poptávky<br>k webu za 7 dní.',
-      proc1_title: 'Vyplníte formulář', proc1_text: 'Pošlete nám základní info a přesměrujeme vás na krátký dotazník. Celé to trvá 5 minut.',
-      proc2_title: 'Domluvíme se na ceně', proc2_text: 'Do 24 hodin vám zašleme nabídku na míru. Žádné skryté poplatky, fixní cena předem.',
-      proc3_title: 'Pustíme se do práce', proc3_text: 'Po zaplacení zálohy začínáme. Průběžně vás informujeme o postupu.',
-      proc4_title: 'Web je live', proc4_text: 'Do 7 dní od obdržení podkladů spustíme váš nový web. Průměrně to stihneme za 4 dny.',
-      pricing_eyebrow: 'Ceník', pricing_title: 'Web na míru.<br>Cena předem.',
-      pricing_desc: 'Ceny jsou orientační „od“. Každý web oceníme podle rozsahu a požadavků a pevnou cenu vám sdělíme ještě před zahájením prací — bez překvapení.',
-      plan1_name: 'Základ', plan1_desc: 'Pro živnostníky a malé firmy, kteří potřebují solidní web rychle a bez komplikací.',
-      plan1_f1: 'Responzivní web na míru', plan1_f2: 'Jednostránkový web (scroll)', plan1_f3: 'Kontaktní formulář', plan1_f4: 'Doručení do 7 dní', plan1_f5: '2 kola revizí',
-      plan_badge: 'Nejoblíbenější', plan2_name: 'Rozšířený', plan2_desc: 'Pro firmy, které chtějí víc než jen vizitku — blog, SEO, analytiku a rychlejší doručení.',
-      plan2_f1: 'Vše ze Základu', plan2_f2: 'Až 5 podstránek', plan2_f3: 'Blog nebo aktuality', plan2_f4: 'SEO optimalizace', plan2_f5: 'Google Analytics', plan2_f6: 'Prioritní doručení',
-      plan3_name: 'Prémiový', plan3_desc: 'Kompletní řešení — e-shop, rezervace, vlastní funkce. Pro náročné klienty bez kompromisů.',
-      plan3_f1: 'Vše z Rozšířeného', plan3_f2: 'Neomezené podstránky', plan3_f3: 'E-shop integrace', plan3_f4: 'Rezervační systém', plan3_f5: 'Prioritní podpora', plan3_f6: '3 kola revizí',
-      plan_cta: 'Zjistit cenu →',
-      plan1_price: 'od 19 900 Kč', plan2_price: 'od 39 900 Kč', plan3_price: 'od 69 900 Kč', plan4_name: 'Systém na míru', plan4_price: 'od 150 000 Kč', plan4_desc: 'Web, který za vás prodává a obsluhuje zákazníky — online platby, rezervace s kapacitou, administrace pro tým, členství a předplatné, automatické e-maily a SMS. Například systém, který jsme postavili pro Ever Clean Car.', plan4_cta: 'Nezávazně poptat →',
-      portfolio_eyebrow: 'Naše práce', portfolio_title: 'Weby, na které<br>jsme hrdí.',
-      portfolio_desc: 'Každý web děláme na míru. Tady je ukázka toho, co pro naše klienty vytváříme.',
-      portfolio_tag: 'Autodetailing', portfolio_item_desc: 'Web pro čištění aut v Hodoníně — online rezervace s výběrem volného termínu, platba Apple Pay i Google Pay a roční členství.',
-      pf1: 'Online rezervace', pf2: 'Platba kartou', pf3: 'Ceník služeb', pf4: 'Galerie před / po',
-      p2_portfolio_tag: 'Barber shop', p2_portfolio_item_desc: 'Web pro barber shop v Krnově — ceník služeb, galerie prostředí, recenze z Googlu a rezervace termínu online.',
-      p2_pf1: 'Online rezervace', p2_pf2: 'Ceník', p2_pf3: 'Galerie', p2_pf4: 'Recenze z Googlu',
-      portfolio_view: 'Zobrazit web', portfolio_next: 'Váš web by mohl být další.', portfolio_start: 'Začít projekt →',
-      reviews_eyebrow: 'Reference', reviews_title: 'Co říkají<br>naši klienti.',
-      rev1_text: '„Web byl hotový za 3 dny a vypadá přesně tak, jak jsem si představovala. Komunikace byla skvělá a celý proces byl velmi jednoduchý."',
-      rev1_role: 'Kadeřnický salon, Brno',
-      rev2_text: '„Konečně web, který nevypadá jako z roku 2010. Přesně jsem potřeboval něco moderního a rychlého — a to dostal."',
-      rev2_role: 'Elektrikář OSVČ, Praha',
-      rev3_text: '„Čekal jsem, že to bude složité. Nebylo. Od prvního kontaktu po hotové stránky neuběhl ani týden a vše bylo hotovo. Cena se taky dodržela. Doporučuju."',
-      rev3_role: 'Stavebnictví, Krnov',
-      rev4_text: '„Cena odpovídala domluvě — žádné překvapení na faktuře. To jsem od jiných agentur nezažila. Doporučuji každé malé firmě."',
-      rev4_role: 'Cukrárna, Ostrava',
-      rev5_text: '„Měl jsem jen logo a hrubou představu. Tým se se mnou spojil, pochopil co potřebuji a výsledek předčil moje očekávání."',
-      rev5_role: 'Instalatér, Svitavy',
-      contact_eyebrow: 'Kontakt', contact_h2: 'Pojďme to<br><span class="red">rozjet.</span>',
-      contact_desc: 'Vyplňte formulář a my se vám ozveme do 24 hodin. Pak vás provedeme krátkým dotazníkem, abychom mohli začít co nejdřív.',
-      contact_hours: 'Po–Pá, 8:00–17:00',
-      form_title: 'Napište nám', form_name_label: 'Jméno a příjmení *', form_phone_label: 'Telefon *',
-      form_package_label: 'Zájem o balíček', pkg_basic: 'Basic', pkg_business: 'Business', pkg_premium: 'Premium', pkg_unknown: 'Ještě nevím',
-      promo_badge: 'od poradce', promo_hint: 'Váš poradce vám dal kód? Zadejte ho sem, ať víme, od koho přicházíte.',
-      consent_text: 'Odesláním formuláře souhlasím se zpracováním svých osobních údajů (jméno, e-mail, telefon) společností ELEOS s.r.o. (maxxweb), IČO 01950398, výhradně za účelem zpracování mé poptávky a kontaktování s nabídkou tvorby webové stránky. Souhlas mohu kdykoli odvolat na office@maxxweb.cz. Podrobnosti viz <a href="/zasady-ochrany-osobnich-udaju.html" target="_blank">Zásady ochrany osobních údajů</a>.',
-      consent_text_seo: 'Odesláním formuláře souhlasím se zpracováním svých osobních údajů (jméno, e-mail, telefon a údaje o mém podnikání uvedené ve formuláři) společností ELEOS s.r.o. (maxxweb), IČO 01950398, výhradně za účelem zpracování mé poptávky a kontaktování s nabídkou SEO služeb. Souhlas mohu kdykoli odvolat na office@maxxweb.cz. Podrobnosti viz <a href="/zasady-ochrany-osobnich-udaju.html" target="_blank">Zásady ochrany osobních údajů</a>.',
-      consent_link: 'Zásady ochrany osobních údajů', consent_error: 'Pro odeslání je nutné souhlasit se zpracováním osobních údajů.',
-      seo_eyebrow: 'Online marketing',
-      seo_h2: 'Web nestačí.<br><span class="red">Musí vás najít.</span>',
-      seo_lead: 'Děláme SEO jednoduše a efektivně. Žádná čísla, kterým nerozumíte — jen jedna věc, na které záleží: <strong style="color:#111">kolik korun jste získali za každou investovanou korunu.</strong>',
-      seo_roi_label: 'Průměrný výsledek klientů',
-      seo_roi_sub: 'návratnost investice do SEO za 6 měsíců',
-      seo_roi_ex: 'Investujete 10 000 Kč/měsíc → získáváte 64 000 Kč v obratu',
-      seo_p1: 'Základ',
-      seo_p1_desc: 'Pro firmy, které chtějí začít se SEO bez velkých nákladů a vidět první výsledky.',
-      seo_f_kw: 'Analýza klíčových slov',
-      seo_f_meta: 'Optimalizace meta tagů',
-      seo_f_report: 'Měsíční report výsledků',
-      seo_p2: 'Růst',
-      seo_p2_desc: 'Pro firmy, které chtějí aktivně růst — více obsahu, lepší viditelnost, Google Business.',
-      seo_f_all1: 'Vše ze Základu',
-      seo_f_content: 'Optimalizace obsahu webu',
-      seo_f_gbp: 'Správa Google Business',
-      seo_f_blog2: '2 blogové články měsíčně',
-      seo_p3_desc: 'Komplexní SEO péče — zpětné odkazy, obsah, audit, analýza konkurence. Výsledky, které vidíte.',
-      seo_f_all2: 'Vše z Růstu',
-      seo_f_links: 'Budování zpětných odkazů',
-      seo_f_audit: 'Technický SEO audit',
-      seo_f_blog4: '4 blogové články měsíčně',
-      seo_f_comp: 'Analýza konkurence',
-      seo_p4_desc: 'Vše z Pro + PPC reklamy Google &amp; Meta, dedikovaný specialista, týdenní reporty a prioritní podpora 7 dní v týdnu. Pro firmy, které myslí na dominanci trhu.',
-      seo_premium_cta: 'Nezávazně poptat →',
-      fp_zaklad: 'Základ 4 990',
-      fp_rust: 'Růst 9 990',
-      seo_start: 'Začít →',
-      per_month: '/měs.',
-      sw_web: '🌐 Chci web',
-      sw_seo: '📈 Chci SEO',
-      contact_desc_seo: 'Vyplňte formulář a my se vám ozveme do 24 hodin s nabídkou SEO na míru.',
-      form_submit_seo: 'Odeslat poptávku →',
-      form_note_seo: 'Ozveme se vám do 24 hodin s nabídkou na míru.',
-      seo_has_web: 'Máte již web?',
-      seo_yes: 'Ano',
-      seo_no: 'Ne, ještě nemám',
-      seo_url: 'URL vašeho webu',
-      seo_obor: 'V jakém oboru podnikáte? *',
-      seo_obor_ph: 'Např. stavebnictví, kadeřnictví, e-shop...',
-      seo_zak: 'Kdo je váš hlavní zákazník?',
-      seo_zak_ph: 'Např. majitelé nemovitostí, rodiny s dětmi...',
-      seo_cil: 'Jaký je váš hlavní cíl?',
-      seo_cil1: 'Více návštěvníků',
-      seo_cil2: 'Více poptávek',
-      seo_cil3: 'Lepší pozice na Google',
-      seo_pausal: 'Zájem o paušál',
-      promo_label: 'Promo kód',
-      optional: '(nepovinné)',
-      promo_ph: 'Zadejte kód',
-      msg_required: 'Prosím vyplňte jméno, e-mail a telefon.',
-      msg_email: 'Prosím zadejte platný e-mail.',
-      msg_obor: 'Prosím vyplňte, v jakém oboru podnikáte.',
-      msg_sending: 'Odesílám…',
-      msg_sent: 'Odesláno! Ozveme se do 24 hodin.',
-      msg_error: 'Odeslání se nepovedlo. Zkuste to prosím znovu, nebo nám zavolejte na +420 604 419 420.',
-      form_submit: 'Odeslat a vyplnit dotazník →', form_note: 'Po odeslání budete přesměrováni na krátký dotazník.',
-      footer_tagline: 'Weby s rychlým doručením pro malé firmy a živnostníky.',
-      footer_rights: '© 2025 maxxweb · Všechna práva vyhrazena',
-      footer_terms: 'Obchodní podmínky', footer_privacy: 'Zásady ochrany osobních údajů', footer_cookies: 'Zásady cookies',
-      cookie_text: 'Používáme cookies pro analýzu návštěvnosti (Google Analytics). Funkční cookies jsou nezbytné pro provoz webu.',
-      cookie_reject: 'Odmítnout', cookie_accept: 'Přijmout vše',
-    },
-    en: {
-      nav_about: 'About', nav_pricing: 'Pricing', nav_contact: 'Contact', nav_cta: 'Get a website',
-      hero_tag: 'Delivery in 4 days', hero_h1_1: 'Website ready', hero_h1_2: 'in a week.',
-      hero_sub: 'We build websites for freelancers and small businesses.<br>No bureaucracy, no unnecessary questions.',
-      hero_btn1: 'Get a website', hero_btn2: 'Learn more', scroll: 'Scroll',
-      stat1_num: '4 days', stat1_label: 'Average delivery', stat2_label: 'Happy clients', stat3_label: 'Fixed price upfront',
-      values_eyebrow: 'Why maxxweb', values_title: 'Websites without<br>the hassle.',
-      val1_title: 'Speed', val1_text: 'A website in a week is a promise, not a slogan. We know every day without a website costs money.',
-      val2_title: 'Human approach', val2_text: 'We speak plain language, not IT jargon. Our clients are tradespeople, hairdressers, bakers — not IT managers.',
-      val3_title: 'Clear pricing', val3_text: 'No hidden fees. We tell you the price upfront and stick to it. No surprises.',
-      val4_title: 'After-launch care', val4_text: 'Free lifetime info service — with us, you\'re guaranteed your domain will never expire. We monitor renewal deadlines and notify you in time. Future website updates? Always at significantly lower rates for our existing clients.',
-      process_eyebrow: 'How it works', process_title: 'From enquiry<br>to live in 7 days.',
-      proc1_title: 'Fill in the form', proc1_text: 'Send us basic info and we\'ll redirect you to a short questionnaire. Takes 5 minutes.',
-      proc2_title: 'We agree on a price', proc2_text: 'Within 24 hours we\'ll send you a tailored quote. No hidden fees, fixed price upfront.',
-      proc3_title: 'We get to work', proc3_text: 'After the deposit is paid, we start. We keep you updated throughout.',
-      proc4_title: 'Website goes live', proc4_text: 'Within 7 days of receiving your materials, your new website is live. On average we do it in 4 days.',
-      pricing_eyebrow: 'Pricing', pricing_title: 'Tailored website.<br>Price upfront.',
-      pricing_desc: 'Prices shown are starting prices. We price each website individually — based on scope and requirements. You\'ll know the price before we start, always fixed, no surprises.',
-      plan1_name: 'Starter', plan1_desc: 'For freelancers and small businesses who need a solid website fast and without complications.',
-      plan1_f1: 'Responsive custom website', plan1_f2: 'Single-page (scroll) website', plan1_f3: 'Contact form', plan1_f4: 'Delivery within 7 days', plan1_f5: '2 revision rounds',
-      plan_badge: 'Most popular', plan2_name: 'Business', plan2_desc: 'For companies who want more than just an online business card — blog, SEO, analytics and faster delivery.',
-      plan2_f1: 'Everything in Starter', plan2_f2: 'Up to 5 subpages', plan2_f3: 'Blog or news section', plan2_f4: 'SEO optimisation', plan2_f5: 'Google Analytics', plan2_f6: 'Priority delivery',
-      plan3_name: 'Premium', plan3_desc: 'Complete solution — e-shop, booking system, custom features. For demanding clients without compromise.',
-      plan3_f1: 'Everything in Business', plan3_f2: 'Unlimited subpages', plan3_f3: 'E-shop integration', plan3_f4: 'Booking system', plan3_f5: 'Priority support', plan3_f6: '3 revision rounds',
-      plan_cta: 'Get a quote →',
-      plan1_price: 'from CZK 19,900', plan2_price: 'from CZK 39,900', plan3_price: 'from CZK 69,900', plan4_name: 'Custom system', plan4_price: 'from CZK 150,000', plan4_desc: 'A website that sells and serves customers for you — online payments, capacity-based booking, team admin, memberships and subscriptions, automated emails and SMS. Like the system we built for Ever Clean Car.', plan4_cta: 'Get a free quote →',
-      portfolio_eyebrow: 'Our work', portfolio_title: 'Websites we\'re<br>proud of.',
-      portfolio_desc: 'Every website we build is custom-made. Here\'s a sample of what we create for our clients.',
-      portfolio_tag: 'Car detailing', portfolio_item_desc: 'A website for a car cleaning service in Hodonín — online booking with free time slots, Apple Pay and Google Pay, and an annual membership.',
-      pf1: 'Online booking', pf2: 'Card payments', pf3: 'Price list', pf4: 'Before / after gallery',
-      p2_portfolio_tag: 'Barber shop', p2_portfolio_item_desc: 'A website for a barber shop in Krnov — price list, interior gallery, Google reviews and online booking.',
-      p2_pf1: 'Online booking', p2_pf2: 'Price list', p2_pf3: 'Gallery', p2_pf4: 'Google reviews',
-      portfolio_view: 'View website', portfolio_next: 'Your website could be next.', portfolio_start: 'Start a project →',
-      reviews_eyebrow: 'Reviews', reviews_title: 'What our clients<br>are saying.',
-      rev1_text: '"The website was ready in 3 days and looks exactly as I imagined. Communication was great and the whole process was very straightforward."',
-      rev1_role: 'Hair salon, Brno',
-      rev2_text: '"Finally a website that doesn\'t look like it\'s from 2010. I needed something modern and fast — and that\'s exactly what I got."',
-      rev2_role: 'Electrician, Prague',
-      rev3_text: '"I expected it to be complicated. It wasn\'t. From first contact to finished website took less than a week and everything was done. The price was honoured too. Highly recommend."',
-      rev3_role: 'Construction, Krnov',
-      rev4_text: '"The price matched what was agreed — no surprises on the invoice. I hadn\'t experienced that from other agencies. I recommend it to every small business."',
-      rev4_role: 'Cake shop, Ostrava',
-      rev5_text: '"I only had a logo and a rough idea. The team reached out, understood what I needed, and the result exceeded my expectations."',
-      rev5_role: 'Plumber, Svitavy',
-      contact_eyebrow: 'Contact', contact_h2: 'Let\'s get<br><span class="red">started.</span>',
-      contact_desc: 'Fill in the form and we\'ll get back to you within 24 hours. We\'ll then guide you through a short questionnaire so we can start as soon as possible.',
-      contact_hours: 'Mon–Fri, 8:00–17:00',
-      form_title: 'Write to us', form_name_label: 'Full name *', form_phone_label: 'Phone *',
-      form_package_label: 'Package interest', pkg_basic: 'Starter', pkg_business: 'Business', pkg_premium: 'Premium', pkg_unknown: 'Not sure yet',
-      promo_badge: 'from advisor', promo_hint: 'Did your advisor give you a code? Enter it here so we know who referred you.',
-      consent_text: 'By submitting this form, I consent to the processing of my personal data (name, email, phone) by ELEOS s.r.o. (maxxweb), company no. 01950398, solely for the purpose of processing my enquiry and contacting me with an offer for website creation. I may withdraw my consent at any time by emailing office@maxxweb.cz. For details see <a href="/zasady-ochrany-osobnich-udaju.html" target="_blank">Privacy Policy</a>.',
-      consent_text_seo: 'By submitting this form, I consent to the processing of my personal data (name, email, phone and the business details entered in the form) by ELEOS s.r.o. (maxxweb), company no. 01950398, solely for the purpose of processing my enquiry and contacting me with an offer for SEO services. I may withdraw my consent at any time by emailing office@maxxweb.cz. For details see <a href="/zasady-ochrany-osobnich-udaju.html" target="_blank">Privacy Policy</a>.',
-      consent_link: 'Privacy Policy', consent_error: 'You must agree to the data processing to submit the form.',
-      seo_eyebrow: 'Online marketing',
-      seo_h2: 'A website isn\'t enough.<br><span class="red">People must find you.</span>',
-      seo_lead: 'We do SEO simply and effectively. No numbers you don\'t understand — just the one thing that matters: <strong style="color:#111">how much you earned for every crown invested.</strong>',
-      seo_roi_label: 'Average client result',
-      seo_roi_sub: 'return on SEO investment in 6 months',
-      seo_roi_ex: 'You invest CZK 10,000/month → you gain CZK 64,000 in revenue',
-      seo_p1: 'Basic',
-      seo_p1_desc: 'For companies that want to start with SEO without big costs and see first results.',
-      seo_f_kw: 'Keyword research',
-      seo_f_meta: 'Meta tag optimisation',
-      seo_f_report: 'Monthly results report',
-      seo_p2: 'Growth',
-      seo_p2_desc: 'For companies that want to grow actively — more content, better visibility, Google Business.',
-      seo_f_all1: 'Everything in Basic',
-      seo_f_content: 'Website content optimisation',
-      seo_f_gbp: 'Google Business management',
-      seo_f_blog2: '2 blog articles per month',
-      seo_p3_desc: 'Complete SEO care — backlinks, content, audit, competitor analysis. Results you can see.',
-      seo_f_all2: 'Everything in Growth',
-      seo_f_links: 'Link building',
-      seo_f_audit: 'Technical SEO audit',
-      seo_f_blog4: '4 blog articles per month',
-      seo_f_comp: 'Competitor analysis',
-      seo_p4_desc: 'Everything in Pro + Google &amp; Meta PPC ads, a dedicated specialist, weekly reports and priority support 7 days a week. For companies aiming to dominate their market.',
-      seo_premium_cta: 'Enquire without obligation →',
-      fp_zaklad: 'Basic 4 990',
-      fp_rust: 'Growth 9 990',
-      seo_start: 'Start →',
-      per_month: '/mo.',
-      sw_web: '🌐 I want a website',
-      sw_seo: '📈 I want SEO',
-      contact_desc_seo: 'Fill in the form and we\'ll get back to you within 24 hours with a tailored SEO offer.',
-      form_submit_seo: 'Send enquiry →',
-      form_note_seo: 'We\'ll get back to you within 24 hours with a tailored offer.',
-      seo_has_web: 'Do you already have a website?',
-      seo_yes: 'Yes',
-      seo_no: 'No, not yet',
-      seo_url: 'Your website URL',
-      seo_obor: 'What is your line of business? *',
-      seo_obor_ph: 'E.g. construction, hairdressing, e-shop...',
-      seo_zak: 'Who is your main customer?',
-      seo_zak_ph: 'E.g. property owners, families with children...',
-      seo_cil: 'What is your main goal?',
-      seo_cil1: 'More visitors',
-      seo_cil2: 'More enquiries',
-      seo_cil3: 'Better Google ranking',
-      seo_pausal: 'Monthly plan interest',
-      promo_label: 'Promo code',
-      optional: '(optional)',
-      promo_ph: 'Enter code',
-      msg_required: 'Please fill in your name, email and phone.',
-      msg_email: 'Please enter a valid email.',
-      msg_obor: 'Please fill in your line of business.',
-      msg_sending: 'Sending…',
-      msg_sent: 'Sent! We\'ll get back to you within 24 hours.',
-      msg_error: 'Sending failed. Please try again or call us at +420 604 419 420.',
-      form_submit: 'Submit and fill in questionnaire →', form_note: 'After submitting you will be redirected to a short questionnaire.',
-      footer_tagline: 'Fast website delivery for small businesses and freelancers.',
-      footer_rights: '© 2025 maxxweb · All rights reserved',
-      footer_terms: 'Terms & Conditions', footer_privacy: 'Privacy Policy', footer_cookies: 'Cookie Policy',
-      cookie_text: 'We use cookies for traffic analysis (Google Analytics). Functional cookies are necessary for the website to work.',
-      cookie_reject: 'Decline', cookie_accept: 'Accept all',
-    },
-    pl: {
-      nav_about: 'O nas', nav_pricing: 'Cennik', nav_contact: 'Kontakt', nav_cta: 'Chcę stronę',
-      hero_tag: 'Realizacja w 4 dni', hero_h1_1: 'Strona gotowa', hero_h1_2: 'w tydzień.',
-      hero_sub: 'Tworzymy strony dla freelancerów i małych firm.<br>Bez biurokracji, bez zbędnych pytań.',
-      hero_btn1: 'Chcę stronę', hero_btn2: 'Dowiedz się więcej', scroll: 'Scroll',
-      stat1_num: '4 dni', stat1_label: 'Średni czas realizacji', stat2_label: 'Zadowolonych klientów', stat3_label: 'Stała cena z góry',
-      values_eyebrow: 'Dlaczego maxxweb', values_title: 'Strony bez<br>komplikacji.',
-      val1_title: 'Szybkość', val1_text: 'Strona w tydzień to obietnica, nie slogan. Wiemy, że każdy dzień bez strony kosztuje pieniądze.',
-      val2_title: 'Ludzkie podejście', val2_text: 'Mówimy po ludzku, nie żargonem IT. Naszymi klientami są rzemieślnicy, fryzjerki, cukierniczki — nie menedżerowie IT.',
-      val3_title: 'Jasna cena', val3_text: 'Żadnych ukrytych opłat. Podajemy cenę z góry i jej dotrzymujemy. Żadnych niespodzianek.',
-      val4_title: 'Opieka po uruchomieniu', val4_text: 'Dożywotni bezpłatny serwis informacyjny — z nami masz pewność, że Twoja domena nigdy nie wygaśnie. Pilnujemy terminów odnowień i powiadamiamy Cię z wyprzedzeniem. Przyszłe aktualizacje strony? Dla naszych klientów zawsze w znacznie niższej cenie niż dla pozostałych.',
-      process_eyebrow: 'Jak to działa', process_title: 'Od zapytania<br>do strony w 7 dni.',
-      proc1_title: 'Wypełnij formularz', proc1_text: 'Wyślij nam podstawowe informacje, a przekierujemy Cię do krótkiej ankiety. Zajmie to 5 minut.',
-      proc2_title: 'Uzgadniamy cenę', proc2_text: 'W ciągu 24 godzin wyślemy Ci spersonalizowaną ofertę. Żadnych ukrytych opłat, stała cena z góry.',
-      proc3_title: 'Bierzemy się do pracy', proc3_text: 'Po wpłacie zaliczki rozpoczynamy. Na bieżąco informujemy Cię o postępach.',
-      proc4_title: 'Strona jest live', proc4_text: 'W ciągu 7 dni od otrzymania materiałów uruchamiamy Twoją nową stronę. Średnio zajmuje nam to 4 dni.',
-      pricing_eyebrow: 'Cennik', pricing_title: 'Strona na miarę.<br>Cena z góry.',
-      pricing_desc: 'Podane ceny są cenami „od”. Każdą stronę wyceniamy indywidualnie — według zakresu i wymagań. Cenę poznasz przed rozpoczęciem prac, zawsze stałą i bez niespodzianek.',
-      plan1_name: 'Podstawowy', plan1_desc: 'Dla freelancerów i małych firm, które potrzebują solidnej strony szybko i bez komplikacji.',
-      plan1_f1: 'Responsywna strona na miarę', plan1_f2: 'Strona jednostronicowa (scroll)', plan1_f3: 'Formularz kontaktowy', plan1_f4: 'Realizacja do 7 dni', plan1_f5: '2 rundy poprawek',
-      plan_badge: 'Najpopularniejszy', plan2_name: 'Rozszerzony', plan2_desc: 'Dla firm, które chcą więcej niż wizytówkę — blog, SEO, analitykę i szybszą realizację.',
-      plan2_f1: 'Wszystko z Podstawowego', plan2_f2: 'Do 5 podstron', plan2_f3: 'Blog lub aktualności', plan2_f4: 'Optymalizacja SEO', plan2_f5: 'Google Analytics', plan2_f6: 'Priorytetowa realizacja',
-      plan3_name: 'Premium', plan3_desc: 'Kompleksowe rozwiązanie — sklep, rezerwacje, własne funkcje. Dla wymagających klientów bez kompromisów.',
-      plan3_f1: 'Wszystko z Rozszerzonego', plan3_f2: 'Nieograniczone podstrony', plan3_f3: 'Integracja sklepu', plan3_f4: 'System rezerwacji', plan3_f5: 'Wsparcie priorytetowe', plan3_f6: '3 rundy poprawek',
-      plan_cta: 'Zapytaj o cenę →',
-      plan1_price: 'od 19 900 CZK', plan2_price: 'od 39 900 CZK', plan3_price: 'od 69 900 CZK', plan4_name: 'System na zamówienie', plan4_price: 'od 150 000 CZK', plan4_desc: 'Strona, która sprzedaje i obsługuje klientów za Ciebie — płatności online, rezerwacje z limitem miejsc, panel dla zespołu, członkostwa i subskrypcje, automatyczne e-maile i SMS. Jak system, który zbudowaliśmy dla Ever Clean Car.', plan4_cta: 'Zapytaj bez zobowiązań →',
-      portfolio_eyebrow: 'Nasze prace', portfolio_title: 'Strony, z których<br>jesteśmy dumni.',
-      portfolio_desc: 'Każdą stronę tworzymy na miarę. Oto przykład tego, co robimy dla naszych klientów.',
-      portfolio_tag: 'Auto detailing', portfolio_item_desc: 'Strona dla myjni i detailingu w Hodonínie — rezerwacja online z wyborem wolnego terminu, płatność Apple Pay i Google Pay oraz roczne członkostwo.',
-      pf1: 'Rezerwacja online', pf2: 'Płatność kartą', pf3: 'Cennik usług', pf4: 'Galeria przed / po',
-      p2_portfolio_tag: 'Barber shop', p2_portfolio_item_desc: 'Strona dla barber shopu w Krnovie — cennik, galeria wnętrza, opinie z Google i rezerwacja terminu online.',
-      p2_pf1: 'Rezerwacja online', p2_pf2: 'Cennik', p2_pf3: 'Galeria', p2_pf4: 'Opinie z Google',
-      portfolio_view: 'Zobacz stronę', portfolio_next: 'Twoja strona mogłaby być następna.', portfolio_start: 'Rozpocznij projekt →',
-      reviews_eyebrow: 'Opinie', reviews_title: 'Co mówią<br>nasi klienci.',
-      rev1_text: '„Strona była gotowa w 3 dni i wygląda dokładnie tak, jak sobie wyobrażałam. Komunikacja była świetna, a cały proces bardzo prosty."',
-      rev1_role: 'Salon fryzjerski, Brno',
-      rev2_text: '„W końcu strona, która nie wygląda jak z 2010 roku. Potrzebowałem czegoś nowoczesnego i szybkiego — i to dostałem."',
-      rev2_role: 'Elektryk, Praga',
-      rev3_text: '„Myślałem, że będzie skomplikowanie. Nie było. Od pierwszego kontaktu do gotowej strony minął niecały tydzień. Cena też się zgadzała. Polecam."',
-      rev3_role: 'Budownictwo, Krnov',
-      rev4_text: '„Cena odpowiadała umowie — żadnych niespodzianek na fakturze. Tego nie doświadczyłam w innych agencjach. Polecam każdej małej firmie."',
-      rev4_role: 'Cukiernia, Ostrawa',
-      rev5_text: '„Miałem tylko logo i ogólny pomysł. Zespół skontaktował się ze mną, zrozumiał moje potrzeby i efekt przeszedł moje oczekiwania."',
-      rev5_role: 'Hydraulik, Svitavy',
-      contact_eyebrow: 'Kontakt', contact_h2: 'Zacznijmy<br><span class="red">działać.</span>',
-      contact_desc: 'Wypełnij formularz, a odezwiemy się w ciągu 24 godzin. Następnie przeprowadzimy Cię przez krótką ankietę, abyśmy mogli zacząć jak najszybciej.',
-      contact_hours: 'Pon–Pt, 8:00–17:00',
-      form_title: 'Napisz do nas', form_name_label: 'Imię i nazwisko *', form_phone_label: 'Telefon *',
-      form_package_label: 'Zainteresowany pakietem', pkg_basic: 'Podstawowy', pkg_business: 'Rozszerzony', pkg_premium: 'Premium', pkg_unknown: 'Jeszcze nie wiem',
-      promo_badge: 'od doradcy', promo_hint: 'Twój doradca dał Ci kod? Wpisz go tutaj, abyśmy wiedzieli, kto Cię polecił.',
-      consent_text: 'Przesyłając formularz, wyrażam zgodę na przetwarzanie moich danych osobowych (imię, e-mail, telefon) przez ELEOS s.r.o. (maxxweb), NIP: 01950398, wyłącznie w celu rozpatrzenia mojego zapytania i kontaktu z ofertą stworzenia strony internetowej. Zgodę można wycofać w dowolnym momencie pisząc na office@maxxweb.cz. Szczegóły w <a href="/zasady-ochrany-osobnich-udaju.html" target="_blank">Polityce prywatności</a>.',
-      consent_text_seo: 'Przesyłając formularz, wyrażam zgodę na przetwarzanie moich danych osobowych (imię, e-mail, telefon oraz dane o mojej działalności podane w formularzu) przez ELEOS s.r.o. (maxxweb), NIP: 01950398, wyłącznie w celu rozpatrzenia mojego zapytania i kontaktu z ofertą usług SEO. Zgodę można wycofać w dowolnym momencie pisząc na office@maxxweb.cz. Szczegóły w <a href="/zasady-ochrany-osobnich-udaju.html" target="_blank">Polityce prywatności</a>.',
-      consent_link: 'Polityce prywatności', consent_error: 'Aby wysłać formularz, musisz wyrazić zgodę na przetwarzanie danych.',
-      seo_eyebrow: 'Marketing online',
-      seo_h2: 'Strona to za mało.<br><span class="red">Muszą Cię znaleźć.</span>',
-      seo_lead: 'Robimy SEO prosto i skutecznie. Żadnych liczb, których nie rozumiesz — liczy się tylko jedno: <strong style="color:#111">ile zarobiłeś na każdej zainwestowanej koronie.</strong>',
-      seo_roi_label: 'Średni wynik klientów',
-      seo_roi_sub: 'zwrot z inwestycji w SEO w 6 miesięcy',
-      seo_roi_ex: 'Inwestujesz 10 000 CZK/mies. → zyskujesz 64 000 CZK obrotu',
-      seo_p1: 'Podstawowy',
-      seo_p1_desc: 'Dla firm, które chcą zacząć SEO bez dużych kosztów i zobaczyć pierwsze wyniki.',
-      seo_f_kw: 'Analiza słów kluczowych',
-      seo_f_meta: 'Optymalizacja meta tagów',
-      seo_f_report: 'Miesięczny raport wyników',
-      seo_p2: 'Wzrost',
-      seo_p2_desc: 'Dla firm, które chcą aktywnie rosnąć — więcej treści, lepsza widoczność, Google Business.',
-      seo_f_all1: 'Wszystko z Podstawowego',
-      seo_f_content: 'Optymalizacja treści strony',
-      seo_f_gbp: 'Zarządzanie Google Business',
-      seo_f_blog2: '2 artykuły blogowe miesięcznie',
-      seo_p3_desc: 'Kompleksowa opieka SEO — linki zwrotne, treści, audyt, analiza konkurencji. Wyniki, które widać.',
-      seo_f_all2: 'Wszystko ze Wzrostu',
-      seo_f_links: 'Budowanie linków zwrotnych',
-      seo_f_audit: 'Techniczny audyt SEO',
-      seo_f_blog4: '4 artykuły blogowe miesięcznie',
-      seo_f_comp: 'Analiza konkurencji',
-      seo_p4_desc: 'Wszystko z Pro + reklamy PPC Google i Meta, dedykowany specjalista, cotygodniowe raporty i priorytetowe wsparcie 7 dni w tygodniu. Dla firm, które myślą o dominacji na rynku.',
-      seo_premium_cta: 'Zapytaj bez zobowiązań →',
-      fp_zaklad: 'Podstawowy 4 990',
-      fp_rust: 'Wzrost 9 990',
-      seo_start: 'Zacznij →',
-      per_month: '/mies.',
-      sw_web: '🌐 Chcę stronę',
-      sw_seo: '📈 Chcę SEO',
-      contact_desc_seo: 'Wypełnij formularz, a w ciągu 24 godzin odezwiemy się z ofertą SEO dopasowaną do Ciebie.',
-      form_submit_seo: 'Wyślij zapytanie →',
-      form_note_seo: 'Odezwiemy się w ciągu 24 godzin z ofertą dopasowaną do Ciebie.',
-      seo_has_web: 'Czy masz już stronę?',
-      seo_yes: 'Tak',
-      seo_no: 'Nie, jeszcze nie',
-      seo_url: 'Adres Twojej strony',
-      seo_obor: 'W jakiej branży działasz? *',
-      seo_obor_ph: 'Np. budownictwo, fryzjerstwo, sklep internetowy...',
-      seo_zak: 'Kto jest Twoim głównym klientem?',
-      seo_zak_ph: 'Np. właściciele nieruchomości, rodziny z dziećmi...',
-      seo_cil: 'Jaki jest Twój główny cel?',
-      seo_cil1: 'Więcej odwiedzających',
-      seo_cil2: 'Więcej zapytań',
-      seo_cil3: 'Lepsza pozycja w Google',
-      seo_pausal: 'Zainteresowany abonamentem',
-      promo_label: 'Kod promocyjny',
-      optional: '(opcjonalnie)',
-      promo_ph: 'Wpisz kod',
-      msg_required: 'Proszę podać imię, e-mail i telefon.',
-      msg_email: 'Proszę podać poprawny e-mail.',
-      msg_obor: 'Proszę podać, w jakiej branży działasz.',
-      msg_sending: 'Wysyłanie…',
-      msg_sent: 'Wysłano! Odezwiemy się w ciągu 24 godzin.',
-      msg_error: 'Wysyłanie nie powiodło się. Spróbuj ponownie lub zadzwoń: +420 604 419 420.',
-      form_submit: 'Wyślij i wypełnij ankietę →', form_note: 'Po wysłaniu zostaniesz przekierowany do krótkiej ankiety.',
-      footer_tagline: 'Szybkie strony internetowe dla małych firm i freelancerów.',
-      footer_rights: '© 2025 maxxweb · Wszelkie prawa zastrzeżone',
-      footer_terms: 'Regulamin', footer_privacy: 'Polityka prywatności', footer_cookies: 'Polityka cookies',
-      cookie_text: 'Używamy plików cookie do analizy ruchu (Google Analytics). Funkcjonalne pliki cookie są niezbędne do działania strony.',
-      cookie_reject: 'Odrzuć', cookie_accept: 'Akceptuj wszystkie',
-    }
-  };
-
-  let currentLang = localStorage.getItem('lang') || 'cs';
-
-  function setLang(lang) {
-    currentLang = lang;
-    localStorage.setItem('lang', lang);
-    document.documentElement.lang = lang;
-    document.querySelectorAll('.lang-btn').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.lang === lang);
-    });
-    const t = translations[lang];
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const key = el.getAttribute('data-i18n');
-      if (t[key] !== undefined) {
-        el.innerHTML = t[key];
-      }
-    });
-    document.querySelectorAll('[data-i18n-ph]').forEach(el => {
-      const key = el.getAttribute('data-i18n-ph');
-      if (t[key] !== undefined) el.placeholder = t[key];
-    });
-  }
-  function tr(key) { return (translations[currentLang] || translations.cs)[key] || translations.cs[key]; }
-
-  // Init on load
-  setLang(currentLang);
 
   // ── Hero canvas animation ──────────────────────────────
   const canvas = document.getElementById('heroCanvas');
@@ -2477,24 +663,23 @@ footer {
 
   // ── Service switcher ──────────────────────────────────
   function switchService(type) {
-    const isWeb = type === 'web';
+    // Texty: web má základní klíče, ostatní služby příponu (_seo, _app).
+    const suffix = type === 'web' ? '' : '_' + type;
     document.getElementById('sluzba').value = type;
-    document.getElementById('webFields').style.display = isWeb ? '' : 'none';
-    document.getElementById('seoFields').style.display = isWeb ? 'none' : '';
-    const btnWeb = document.getElementById('switchWeb');
-    const btnSeo = document.getElementById('switchSeo');
-    btnWeb.style.background = isWeb ? 'var(--red)' : 'transparent';
-    btnWeb.style.color = isWeb ? '#fff' : 'rgba(255,255,255,0.5)';
-    btnSeo.style.background = isWeb ? 'transparent' : 'var(--red)';
-    btnSeo.style.color = isWeb ? 'rgba(255,255,255,0.5)' : '#fff';
-    const consentEl = document.querySelector('#gdpr-consent + .consent-text');
-    consentEl.setAttribute('data-i18n', isWeb ? 'consent_text' : 'consent_text_seo');
-    consentEl.innerHTML = tr(consentEl.getAttribute('data-i18n'));
-    [['formSubmitBtn','form_submit'],['formNote','form_note'],['contactDesc','contact_desc']].forEach(([id,key]) => {
-      const el = document.getElementById(id);
-      el.setAttribute('data-i18n', isWeb ? key : key + '_seo');
-      el.innerHTML = tr(el.getAttribute('data-i18n'));
+    [['web','webFields','switchWeb'],['seo','seoFields','switchSeo'],['app','appFields','switchApp']].forEach(([t, fields, button]) => {
+      const active = t === type;
+      document.getElementById(fields).style.display = active ? '' : 'none';
+      const b = document.getElementById(button);
+      b.style.background = active ? 'var(--red)' : 'transparent';
+      b.style.color = active ? '#fff' : 'rgba(255,255,255,0.5)';
+      b.setAttribute('aria-pressed', active);
     });
+    const consentEl = document.querySelector('#gdpr-consent + .consent-text');
+    [[consentEl,'consent_text'],[document.getElementById('formSubmitBtn'),'form_submit'],[document.getElementById('formNote'),'form_note'],[document.getElementById('contactDesc'),'contact_desc']].forEach(([el, key]) => {
+      el.setAttribute('data-i18n', key + suffix);
+      el.innerHTML = tr(key + suffix);
+    });
+    document.getElementById('formSubmitBtn').disabled = false;
   }
 
   // ── Paket picker ──────────────────────────────────────
@@ -2509,7 +694,7 @@ footer {
     setTimeout(() => {
       const btn = document.querySelector(`#webFields .paket-btn[data-val="${hodnota}"]`);
       if (btn) selectPaket(btn);
-      document.getElementById('jmeno').focus();
+      document.getElementById('jmeno').focus({ preventScroll: true });
     }, 600);
   }
 
@@ -2536,8 +721,38 @@ footer {
     setTimeout(() => {
       const btn = document.querySelector(`#seoFields .paket-btn[data-val="${hodnota}"]`);
       if (btn) selectSeoPaket(btn);
-      document.getElementById('jmeno').focus();
+      document.getElementById('jmeno').focus({ preventScroll: true });
     }, 600);
+  }
+
+  // ── Systém pickers ─────────────────────────────────────
+  function selectAppVelikost(btn) {
+    document.querySelectorAll('#appVelikostPicker .paket-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    document.getElementById('appVelikost').value = btn.dataset.val;
+  }
+  function toggleAppFunkce(btn) {
+    btn.setAttribute('aria-pressed', btn.classList.toggle('selected'));
+  }
+  function vyberSystem() {
+    document.getElementById('kontakt').scrollIntoView({ behavior: 'smooth' });
+    switchService('app');
+    setTimeout(() => document.getElementById('jmeno').focus({ preventScroll: true }), 600);
+  }
+
+  // Odkazy z podstránek: /?sluzba=web|seo|app&paket=…#kontakt
+  {
+    const q = new URLSearchParams(location.search);
+    const paket = /^[a-z-]+$/.test(q.get('paket') || '') ? q.get('paket') : '';
+    const predvolba = { web: () => vyberPaket(paket), seo: () => vyberSeo(paket), app: vyberSystem }[q.get('sluzba')];
+    if (predvolba) {
+      predvolba();
+      // Příchod z podstránky: rovnou na formulář, bez dlouhého rolování.
+      document.querySelectorAll('#kontakt .reveal').forEach(e => { e.style.transition = 'none'; e.classList.add('visible'); });
+      const naFormular = () => document.querySelector('.form-card').scrollIntoView({ behavior: 'instant' });
+      naFormular();
+      window.addEventListener('load', naFormular, { once: true });
+    }
   }
 
   // ── Form submit ────────────────────────────────────────
@@ -2552,6 +767,7 @@ footer {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert(tr('msg_email')); return; }
     const sluzba = document.getElementById('sluzba').value;
     if (sluzba === 'seo' && !document.getElementById('seoObor').value.trim()) { alert(tr('msg_obor')); document.getElementById('seoObor').focus(); return; }
+    if (sluzba === 'app' && !document.getElementById('appPopis').value.trim()) { alert(tr('msg_app')); document.getElementById('appPopis').focus(); return; }
     if (!gdprConsent.checked) {
       consentError.classList.add('visible');
       gdprConsent.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -2572,6 +788,11 @@ footer {
         seoZakaznik: document.getElementById('seoZakaznik').value.trim(),
         seoCil: document.getElementById('seoCil').value,
         seoPaket: document.getElementById('seoPaket').value,
+      } : {}),
+      ...(sluzba === 'app' ? {
+        appVelikost: document.getElementById('appVelikost').value,
+        appFunkce: [...document.querySelectorAll('#appFunkcePicker .selected')].map(b => b.dataset.val).join(','),
+        appPopis: document.getElementById('appPopis').value.trim(),
       } : {})
     };
     let ok = false;
@@ -2588,7 +809,7 @@ footer {
       btn.textContent = tr('msg_sent');
     } else {
       btn.disabled = false;
-      btn.innerHTML = tr('form_submit_seo');
+      btn.innerHTML = tr('form_submit_' + sluzba);
       alert(tr('msg_error'));
     }
   });
